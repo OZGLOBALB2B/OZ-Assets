@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F0156">
 <title>נכסי המותג · OZ Global B2B</title>
-<meta name="description" content="הגיידליין של OZ Global B2B — OZ HUB, לוגו, צבעים וטיפוגרפיה.">
+<meta name="description" content="הגיידליין של OZ Global B2B — ארגז הכלים, לוגו, צבעים וטיפוגרפיה.">
 <meta property="og:title" content="גיידליין מותג · OZ Global B2B">
 <meta property="og:description" content="הלוגו, הצבעים, הפונטים והחומרים של OZ Global B2B.">
 <meta property="og:type" content="website">
@@ -933,12 +933,12 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    },
    "resources": {
     "title": {
-     "he": "OZ HUB",
-     "en": "OZ HUB"
+     "he": "ארגז הכלים",
+     "en": "The toolkit"
     },
     "lede": {
-     "he": "תבניות, פונטים וקבצים לשימוש יומיומי. הצוות יכול להוסיף ולעדכן דרך פאנל הניהול.",
-     "en": "Templates, fonts and files for daily use. The team can add and update them from the admin panel."
+     "he": "",
+     "en": ""
     }
    },
    "voice": {
@@ -1239,8 +1239,8 @@ let BRAND = DEFAULT_CONTENT;
 
 const UI = {
   he:{ title:"נכסי המותג", docName:"נכסי המותג",
-       groups:{logo:"לוגו",identity:"זהות",resources:"משאבים"},
-       nav:{logos:"איזו גרסה על איזה רקע",versions:"גרסאות הלוגו",usage:"כללי שימוש",colors:"צבעים",type:"טיפוגרפיה",voice:"טון דיבור",imagery:"אימג'רי",resources:"OZ HUB",action:"המותג בפעולה",mood:"תמונות אווירה",icons:"אייקונים"},
+       groups:{logo:"לוגו",identity:"זהות",resources:"HUB"},
+       nav:{logos:"איזו גרסה על איזה רקע",versions:"גרסאות הלוגו",usage:"כללי שימוש",colors:"צבעים",type:"טיפוגרפיה",voice:"טון דיבור",imagery:"אימג'רי",resources:"ארגז הכלים",action:"המותג בפעולה",mood:"תמונות אווירה",icons:"אייקונים"},
        icSearch:"חיפוש אייקון — בעברית או באנגלית", icColor:"צבע", icCount:n=>`${n} אייקונים`, icNone:"לא נמצאו אייקונים. נסו מילה אחרת באנגלית.", icMore:"Load more", icMoreOf:(a,b)=>`מוצגים ${a} מתוך ${b}`, icLoading:"טוען את ספריית האייקונים…", icFail:"לא הצלחתי לטעון את ספריית האייקונים. נסו לרענן.", icDl:"הורדת SVG", icCopy:"העתקת קוד SVG", icCopied:"קוד ה‑SVG הועתק", icSize:"גודל", icStroke:"עובי קו", icPick:"בחרו אייקון מהרשימה", icNote:"מבוסס על ספריית Lucide (רישיון ISC).",
        dlAllImg:"הורדת כל התמונות", zipping:n=>`מכין ZIP של ${n} תמונות…`, zipped:"ה‑ZIP ירד", zipFail:"לא הצלחתי לארוז את כל התמונות — אפשר להוריד אותן אחת־אחת", prev:"הקודמת", next:"הבאה", closeLb:"סגירה",
        actionLede:"ככה השפה של OZ נראית באתר — אסטרטגיה, קריאייטיב ודיגיטל.",
@@ -1261,8 +1261,8 @@ const UI = {
        fileMissing:k=>`הקובץ ${k} עדיין לא הועלה — אפשר להוסיף אותו דרך פאנל הניהול`,
        pngFail:"ייצוא PNG נכשל — הורידו את ה‑SVG" },
   en:{ title:"Brand assets", docName:"Brand assets",
-       groups:{logo:"Logo",identity:"Identity",resources:"Resources"},
-       nav:{logos:"Which version, which background",versions:"Logo versions",usage:"Usage",colors:"Colours",type:"Typography",voice:"Voice",imagery:"Imagery",resources:"OZ HUB",action:"The brand in action",mood:"Mood imagery",icons:"Icons"},
+       groups:{logo:"Logo",identity:"Identity",resources:"HUB"},
+       nav:{logos:"Which version, which background",versions:"Logo versions",usage:"Usage",colors:"Colours",type:"Typography",voice:"Voice",imagery:"Imagery",resources:"The toolkit",action:"The brand in action",mood:"Mood imagery",icons:"Icons"},
        icSearch:"Search icons", icColor:"Colour", icCount:n=>`${n} icons`, icNone:"No icons found. Try another word.", icMore:"Load more", icMoreOf:(a,b)=>`Showing ${a} of ${b}`, icLoading:"Loading the icon library…", icFail:"Couldn’t load the icon library. Try refreshing.", icDl:"Download SVG", icCopy:"Copy SVG code", icCopied:"SVG code copied", icSize:"Size", icStroke:"Stroke", icPick:"Pick an icon from the list", icNote:"Based on the Lucide library (ISC licence).",
        dlAllImg:"Download all images", zipping:n=>`Packing ${n} images…`, zipped:"ZIP downloaded", zipFail:"Couldn’t pack the images — download them one by one", prev:"Previous", next:"Next", closeLb:"Close",
        actionLede:"How the OZ language looks on our website — strategy, creative and digital.",
@@ -1322,7 +1322,6 @@ const STRUCTURE = [
     {id:"resources", has:() => (BRAND.resources||[]).length, title:() => sec("resources"), lede:() => t(BRAND.copy?.sections?.resources?.lede), body:bodyResources}
   ]},
   {g:"logo", items:[
-    {id:"logos", has:() => (BRAND.backgroundGuide||[]).length, title:() => U().nav.logos, lede:() => t(BRAND.copy?.sections?.logos?.lede), body:bodyPicker},
     {id:"logo-versions", has:() => (BRAND.variants||[]).length, title:() => U().nav.versions, lede:() => U().versionsLede, body:bodyVersions}
   ]},
   {g:"identity", items:[

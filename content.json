@@ -580,12 +580,12 @@
       },
       "resources": {
         "title": {
-          "he": "OZ HUB",
-          "en": "OZ HUB"
+          "he": "ארגז הכלים",
+          "en": "The toolkit"
         },
         "lede": {
-          "he": "תבניות, פונטים וקבצים לשימוש יומיומי. הצוות יכול להוסיף ולעדכן דרך פאנל הניהול.",
-          "en": "Templates, fonts and files for daily use. The team can add and update them from the admin panel."
+          "he": "",
+          "en": ""
         }
       },
       "voice": {
