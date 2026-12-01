@@ -1319,7 +1319,7 @@ const NEG = () => V("Negative")?.fills || {symbol:"#83D429", wordmark:"#FFFFFF"}
 /* ---------- structure: groups → sections ---------- */
 const STRUCTURE = [
   {g:"resources", items:[
-    {id:"resources", has:() => (BRAND.resources||[]).length, title:() => sec("resources"), lede:() => t(BRAND.copy?.sections?.resources?.lede), body:bodyResources}
+    {id:"resources", has:() => (BRAND.resources||[]).length, title:() => U().nav.resources, lede:() => "", body:bodyResources}
   ]},
   {g:"logo", items:[
     {id:"logo-versions", has:() => (BRAND.variants||[]).length, title:() => U().nav.versions, lede:() => U().versionsLede, body:bodyVersions}
