@@ -478,6 +478,22 @@
       },
       "ext": "Icons system",
       "url": "https://ozicon.vercel.app/"
+    },
+    {
+      "cat": {
+        "he": "",
+        "en": ""
+      },
+      "title": {
+        "he": "המוח השני של עוז",
+        "en": "OZ Brain"
+      },
+      "desc": {
+        "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
+        "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
+      },
+      "ext": "Notion Brain",
+      "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
     }
   ],
   "copy": {
