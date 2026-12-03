@@ -417,6 +417,7 @@ function renderColors(){
       </div>`;
     box.appendChild(d);
   });
+  box.querySelectorAll("[data-cwip]").forEach(el=>el.onchange=()=>{ const c=DATA.clients[+el.dataset.cwip]; if(el.checked) c.wip=true; else delete c.wip; });
   box.querySelectorAll("[data-c]").forEach(el=>{
     const [i,...rest]=el.dataset.c.split("."); const path=rest.join(".");
     el.value=get(DATA.colors[i],path)??"";
@@ -690,6 +691,7 @@ function renderClients(){
       <div><label>קישור Vercel (לא חובה)</label><input type="text" dir="ltr" data-c="${i}.vercel" placeholder="https://….vercel.app"></div>
       <div><label>קישור GitHub</label><input type="text" dir="ltr" data-c="${i}.git" placeholder="https://github.com/OZGLOBALB2B/…"></div>
     </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer"><input type="checkbox" data-cwip="${i}" ${x.wip?"checked":""} style="width:auto;margin:0"> פרויקט בעבודה — להציג תווית "בעבודה · עדיין לא סופי" על הכרטיס</label>
   </div>`).join("");
   box.querySelectorAll("[data-c]").forEach(el=>{
     const [i,...rest]=el.dataset.c.split("."); const path=rest.join(".");

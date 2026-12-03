@@ -148,6 +148,15 @@ html[dir="ltr"] .vbg > img{transform:scaleX(-1)}
 .cl-card .sub:hover{border-color:var(--accent);color:var(--accent)}
 .cl-card .sub svg{width:15px;height:15px;flex:none}
 .cl-card:hover .go{filter:brightness(1.06)}
+.cl-card .plate{position:relative;overflow:hidden}
+.cl-card.wip{box-shadow:0 0 0 2px #FFC21A}
+.cl-card.wip .plate img{opacity:.55;transform:translateY(-14%)}
+.cl-card .wip-band{position:absolute;left:-6%;right:-6%;bottom:16px;transform:rotate(-3deg);z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 8px;color:#111;font-size:17px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:repeating-linear-gradient(-45deg,#FFC21A 0 18px,#FFD54F 18px 36px);border-block:3px solid #111;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cl-card .wip-band span{background:#FFC21A;padding:2px 10px;border-radius:4px}
+.cl-card .wip-band svg{width:20px;height:20px;flex:none}
+.cl-card .wip-pill{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:#111;color:#FFC21A;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.03em}
+@media (prefers-reduced-motion:no-preference){.cl-card .wip-band{background-size:51px 51px;animation:wipmove 1.6s linear infinite}@keyframes wipmove{to{background-position:51px 0}}}
+
 .act-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
 .act-card .img{position:relative;aspect-ratio:4/3;background:#fff;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;overflow:hidden}
 .act-card img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;display:block}
@@ -1370,7 +1379,8 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    "logo": "assets/clients/atlantium.svg",
    "url": "https://atlantiumbrandassets.vercel.app/",
    "vercel": "https://atlantiumbrandassets.vercel.app/",
-   "git": "https://github.com/OZGLOBALB2B/Atlantium-Brand-Assets"
+   "git": "https://github.com/OZGLOBALB2B/Atlantium-Brand-Assets",
+   "wip": true
   },
   {
    "name": {
@@ -1445,7 +1455,7 @@ const UI = {
        groups:{logo:"לוגו",identity:"זהות",resources:"HUB",clients:"לקוחות"},
        nav:{logos:"איזו גרסה על איזה רקע",versions:"גרסאות הלוגו",usage:"כללי שימוש",colors:"צבעים",type:"טיפוגרפיה",voice:"טון דיבור",imagery:"אימג'רי",resources:"ארגז הכלים",action:"המותג בפעולה",mood:"תמונות אווירה",icons:"אייקונים",clients:"גיידליינים דיגיטליים",videoBg:"רקעים לשיחות וידאו"},
        videoBgLede:"רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.", vbgDl:"להורדת הרקעים מהדרייב", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
-       clientsLede:"הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.", clOpen:"לגיידליין", clGit:"GitHub", clVercel:"Vercel",
+       clientsLede:"הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.", clWip:"בעבודה · עדיין לא סופי", clWipPill:"טיוטה",clOpen:"לגיידליין", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"חיפוש אייקון — בעברית או באנגלית", icColor:"צבע", icCount:n=>`${n} אייקונים`, icNone:"לא נמצאו אייקונים. נסו מילה אחרת באנגלית.", icMore:"Load more", icMoreOf:(a,b)=>`מוצגים ${a} מתוך ${b}`, icLoading:"טוען את ספריית האייקונים…", icFail:"לא הצלחתי לטעון את ספריית האייקונים. נסו לרענן.", icDl:"הורדת SVG", icCopy:"העתקת קוד SVG", icCopied:"קוד ה‑SVG הועתק", icSize:"גודל", icStroke:"עובי קו", icPick:"בחרו אייקון מהרשימה", icNote:"מבוסס על ספריית Lucide (רישיון ISC).",
        dlAllImg:"הורדת כל התמונות", zipping:n=>`מכין ZIP של ${n} תמונות…`, zipped:"ה‑ZIP ירד", zipFail:"לא הצלחתי לארוז את כל התמונות — אפשר להוריד אותן אחת־אחת", prev:"הקודמת", next:"הבאה", closeLb:"סגירה",
        actionLede:"ככה השפה של OZ נראית באתר — אסטרטגיה, קריאייטיב ודיגיטל.",
@@ -1469,7 +1479,7 @@ const UI = {
        groups:{logo:"Logo",identity:"Identity",resources:"HUB",clients:"Clients"},
        nav:{logos:"Which version, which background",versions:"Logo versions",usage:"Usage",colors:"Colours",type:"Typography",voice:"Voice",imagery:"Imagery",resources:"The toolkit",action:"The brand in action",mood:"Mood imagery",icons:"Icons",clients:"Digital guidelines",videoBg:"Video call backgrounds"},
        videoBgLede:"Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder.", vbgDl:"Download from Drive", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
-       clientsLede:"The digital brand guidelines we built for our clients. Click a card to open the guideline.", clOpen:"Open guideline", clGit:"GitHub", clVercel:"Vercel",
+       clientsLede:"The digital brand guidelines we built for our clients. Click a card to open the guideline.", clOpen:"Open guideline", clWip:"Work in progress", clWipPill:"Not final", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"Search icons", icColor:"Colour", icCount:n=>`${n} icons`, icNone:"No icons found. Try another word.", icMore:"Load more", icMoreOf:(a,b)=>`Showing ${a} of ${b}`, icLoading:"Loading the icon library…", icFail:"Couldn’t load the icon library. Try refreshing.", icDl:"Download SVG", icCopy:"Copy SVG code", icCopied:"SVG code copied", icSize:"Size", icStroke:"Stroke", icPick:"Pick an icon from the list", icNote:"Based on the Lucide library (ISC licence).",
        dlAllImg:"Download all images", zipping:n=>`Packing ${n} images…`, zipped:"ZIP downloaded", zipFail:"Couldn’t pack the images — download them one by one", prev:"Previous", next:"Next", closeLb:"Close",
        actionLede:"How the OZ language looks on our website — strategy, creative and digital.",
@@ -1715,9 +1725,10 @@ function bodyClients(){
   const u = U();
   return `<div class="cl-grid">${(BRAND.clients||[]).map(c => {
     const name = t(c.name), main = clMain(c);
-    return `<article class="card cl-card">
+    const WIP_IC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>`;
+    return `<article class="card cl-card${c.wip ? " wip" : ""}">
       ${main ? `<a class="open" href="${esc(main)}" target="_blank" rel="noopener" aria-label="${esc(u.clOpen)} · ${esc(name)}"></a>` : ""}
-      <div class="plate">${c.logo ? `<img src="${esc(asset(c.logo))}" alt="${esc(name)}" loading="lazy">` : `<span class="ph">${esc(name)}</span>`}</div>
+      <div class="plate">${c.wip ? `<div class="wip-band" role="note">${WIP_IC}<span>${esc(u.clWip)}</span>${WIP_IC}</div><span class="wip-pill">${esc(u.clWipPill)}</span>` : ""}${c.logo ? `<img src="${esc(asset(c.logo))}" alt="${esc(name)}" loading="lazy">` : `<span class="ph">${esc(name)}</span>`}</div>
       <div class="tx">
         <div><b>${esc(name)}</b>${main ? `<span class="host">${esc(clHost(main))}</span>` : ""}</div>
         ${main ? `<span class="go" aria-hidden="true">${u.clOpen}${EXT}</span>` : ""}

@@ -410,7 +410,9 @@
       },
       "file": "assets/resources/Ploni-Fonts.zip",
       "ext": "ZIP",
-      "bytes": 757906
+      "bytes": 757906,
+      "label": "Font",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_22_15-PM.png"
     },
     {
       "id": "print",
@@ -428,7 +430,9 @@
       },
       "file": "assets/logo/OZ-logo-global-cmyk.ai",
       "ext": "AI",
-      "bytes": 1436676
+      "bytes": 1436676,
+      "label": "Logos",
+      "img": "assets/resources/thumbs/OZsky-copy.jpg"
     },
     {
       "cat": {
@@ -445,7 +449,8 @@
       },
       "file": "assets/resources/OZ_new_Template_presentation_2026.pptx",
       "ext": "PPTX",
-      "bytes": 18772505
+      "bytes": 18772505,
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_05_02-PM.png"
     },
     {
       "cat": {
@@ -461,7 +466,13 @@
         "en": "Figma file with all the oz blog assets "
       },
       "ext": "Figma",
-      "url": "https://www.figma.com/design/LctyMerRUB9EPy8jkGx58k/Blog-Banners?node-id=4007-2&t=xZwckmNYRQ1XJ31t-1"
+      "links": [
+        {
+          "label": "",
+          "url": "https://www.figma.com/design/LctyMerRUB9EPy8jkGx58k/Blog-Banners?node-id=4007-2&t=xZwckmNYRQ1XJ31t-1"
+        }
+      ],
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_11_19-PM.png"
     },
     {
       "cat": {
@@ -477,7 +488,13 @@
         "en": "Icon generate system"
       },
       "ext": "Icons system",
-      "url": "https://ozicon.vercel.app/"
+      "links": [
+        {
+          "label": "",
+          "url": "https://ozicon.vercel.app/"
+        }
+      ],
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_10_39-PM.png"
     },
     {
       "cat": {
@@ -486,14 +503,48 @@
       },
       "title": {
         "he": "המוח השני של עוז",
-        "en": "OZ Brain"
+        "en": "OZ 2nd Brain"
       },
       "desc": {
         "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
         "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
       },
       "ext": "Notion Brain",
-      "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+      "links": [
+        {
+          "label": "Notion",
+          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+        },
+        {
+          "label": "Drive",
+          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+        }
+      ],
+      "label": "OZ Brain",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_15_06-PM.png"
+    },
+    {
+      "cat": {
+        "he": "השראה",
+        "en": "Inspiration"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "מאגר השראות ולינקים במגוון תחומים מותאם ומונגש לסוכני Ai",
+        "en": "A repository of inspiration and links across various fields, tailored and accessible for AI agents."
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "NoFomo",
+          "url": "https://nofomohub.vercel.app/"
+        }
+      ],
+      "label": "NoFomo",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-11_39_48-AM.png"
     }
   ],
   "copy": {
@@ -580,12 +631,12 @@
       },
       "resources": {
         "title": {
-          "he": "ארגז הכלים",
-          "en": "The toolkit"
+          "he": "חומרים להורדה",
+          "en": "Resources"
         },
         "lede": {
-          "he": "",
-          "en": ""
+          "he": "תבניות, פונטים וקבצים לשימוש יומיומי. הצוות יכול להוסיף ולעדכן דרך פאנל הניהול.",
+          "en": "Templates, fonts and files for daily use. The team can add and update them from the admin panel."
         }
       },
       "voice": {
@@ -636,6 +687,26 @@
         "lede": {
           "he": "ספריית האייקונים של OZ, מבוססת Lucide. בוחרים צבע, מחפשים ומורידים SVG.",
           "en": "OZ’s icon library, based on Lucide. Pick a colour, search, download SVG."
+        }
+      },
+      "clients": {
+        "title": {
+          "he": "גיידליינים דיגיטליים",
+          "en": "Digital guidelines"
+        },
+        "lede": {
+          "he": "הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.",
+          "en": "The digital brand guidelines we built for our clients. Click a card to open the guideline."
+        }
+      },
+      "videoBg": {
+        "title": {
+          "he": "רקעים לשיחות וידאו",
+          "en": "Video call backgrounds"
+        },
+        "lede": {
+          "he": "רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.",
+          "en": "Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder."
         }
       }
     },
@@ -880,5 +951,82 @@
     ],
     "default": "#83D429",
     "stroke": 2
+  },
+  "clients": [
+    {
+      "name": {
+        "he": "Atlantium",
+        "en": "Atlantium"
+      },
+      "logo": "assets/clients/atlantium.svg",
+      "url": "https://atlantiumbrandassets.vercel.app/",
+      "vercel": "https://atlantiumbrandassets.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/Atlantium-Brand-Assets",
+      "wip": true
+    },
+    {
+      "name": {
+        "he": "Galcon-Sentek",
+        "en": "Galcon-Sentek"
+      },
+      "logo": "assets/clients/galcon-sentek.svg",
+      "url": "https://galconsentekbrandguide.vercel.app/",
+      "vercel": "https://galconsentekbrandguide.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/Galcon-Sentek-Brand-Guideline"
+    },
+    {
+      "name": {
+        "he": "Cust2Mate",
+        "en": "Cust2Mate"
+      },
+      "logo": "assets/clients/cust2mate.svg",
+      "url": "https://ozglobalb2b.github.io/Cust2MateBrandAssets/",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/Cust2MateBrandAssets"
+    },
+    {
+      "name": {
+        "he": "Package.ai",
+        "en": "Package.ai"
+      },
+      "logo": "assets/clients/package-ai.svg",
+      "url": "https://packageai-brand-guideline-package-a.vercel.app/",
+      "vercel": "https://packageai-brand-guideline-package-a.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/package.ai-brand-guideline"
+    },
+    {
+      "name": {
+        "he": "פרס החדשנות · ClearSky",
+        "en": "Innovation Prize · ClearSky"
+      },
+      "logo": "assets/clients/clearsky.svg",
+      "url": "https://ozglobalb2b.github.io/ClearSky-BrandGuideline/",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/ClearSky-BrandGuideline"
+    },
+    {
+      "name": {
+        "he": "Spectrum Dynamics (SCD)",
+        "en": "Spectrum Dynamics (SCD)"
+      },
+      "logo": "assets/clients/scd.svg",
+      "url": "https://scd-brand-guideline.vercel.app/",
+      "vercel": "https://scd-brand-guideline.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/SCD-Brand-Guideline"
+    },
+    {
+      "name": {
+        "he": "DOLAV",
+        "en": "DOLAV"
+      },
+      "logo": "assets/clients/dolav.png",
+      "url": "https://ozglobalb2b.github.io/Dolav-Brand-Guideline/",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
+    }
+  ],
+  "videoBg": {
+    "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
+    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
   }
 }
