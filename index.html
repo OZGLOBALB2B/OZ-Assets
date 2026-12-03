@@ -319,6 +319,11 @@ dialog.lightbox .nav-b:hover{border-color:var(--accent);color:var(--accent)}
 .dl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .dl-card{display:flex;flex-direction:column;overflow:hidden}
 .dl-card .pv{height:150px;display:grid;place-items:center;background:var(--bg-raise);border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;font-size:40px;font-weight:900;letter-spacing:-.02em;color:var(--accent);direction:ltr}
+.dl-card .pv{position:relative;overflow:hidden}
+.dl-card .pv.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.dl-card .pv.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,1,86,0) 40%,rgba(15,1,86,.85))}
+.dl-card .pv.has-img .pv-label{position:absolute;inset-inline-start:16px;bottom:12px;z-index:1;font-size:20px}
+.dl-card .act{flex-wrap:wrap;gap:10px}
 .dl-card .meta{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .dl-card .cat{font-size:13px;font-weight:700;color:var(--accent)}
 .dl-card b{font-size:17px;font-weight:700}
@@ -795,7 +800,8 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    },
    "file": "assets/resources/Ploni-Fonts.zip",
    "ext": "ZIP",
-   "bytes": 757906
+   "bytes": 757906,
+   "label": "Font"
   },
   {
    "id": "print",
@@ -813,7 +819,8 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    },
    "file": "assets/logo/OZ-logo-global-cmyk.ai",
    "ext": "AI",
-   "bytes": 1436676
+   "bytes": 1436676,
+   "label": "Logos"
   },
   {
    "cat": {
@@ -847,6 +854,47 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    },
    "ext": "Figma",
    "url": "https://www.figma.com/design/LctyMerRUB9EPy8jkGx58k/Blog-Banners?node-id=4007-2&t=xZwckmNYRQ1XJ31t-1"
+  },
+  {
+   "cat": {
+    "he": "אייקונים",
+    "en": "Icons"
+   },
+   "title": {
+    "he": "",
+    "en": ""
+   },
+   "desc": {
+    "he": "מערכת ליצירת אייקונים",
+    "en": "Icon generate system"
+   },
+   "ext": "Icons system",
+   "url": "https://ozicon.vercel.app/"
+  },
+  {
+   "cat": {
+    "he": "Ai",
+    "en": "Ai"
+   },
+   "title": {
+    "he": "המוח השני של עוז",
+    "en": "OZ Brain"
+   },
+   "desc": {
+    "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
+    "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
+   },
+   "ext": "Notion Brain",
+   "links": [
+    {
+     "label": "Notion",
+     "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+    },
+    {
+     "label": "Drive",
+     "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+    }
+   ]
   }
  ],
  "copy": {
@@ -933,12 +981,12 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    },
    "resources": {
     "title": {
-     "he": "ארגז הכלים",
-     "en": "The toolkit"
+     "he": "חומרים להורדה",
+     "en": "Resources"
     },
     "lede": {
-     "he": "",
-     "en": ""
+     "he": "תבניות, פונטים וקבצים לשימוש יומיומי. הצוות יכול להוסיף ולעדכן דרך פאנל הניהול.",
+     "en": "Templates, fonts and files for daily use. The team can add and update them from the admin panel."
     }
    },
    "voice": {
@@ -1646,20 +1694,31 @@ function bodyImagery(){
     <div class="card imgrule ${r.ok ? "yes" : "no"}"><span class="mk">${r.ok ? u.yes : u.no}</span>
     <b>${esc(t(r.title))}</b><p>${esc(t(r.desc))}</p></div>`).join("")}</div>`;
 }
+function resLinks(r){
+  if(Array.isArray(r.links)) return r.links.filter(l => l && l.url);
+  return (r.url != null && r.url !== "") ? [{url:r.url}] : [];
+}
 function bodyResources(){
   const u = U();
   return `<div class="dl-grid">${(BRAND.resources||[]).map(r => {
-    const isLink = r.url != null && r.url !== "";
-    const attrs = isLink ? `href="${esc(r.url)}" target="_blank" rel="noopener"` : `href="${esc(asset(r.file))}" download`;
-    const badge = r.ext ? esc(r.ext.trim()) : (isLink ? "LINK" : "FILE");
+    const links = resLinks(r), hasFile = !!r.file;
+    const label = (r.label || r.ext || (links.length ? "LINK" : "FILE")).trim();
+    const img = r.img ? (/^(https?:|data:)/.test(r.img) ? r.img : asset(r.img)) : "";
+    const pv = img
+      ? `<div class="pv has-img"><img src="${esc(img)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"><span class="pv-label">${esc(label)}</span></div>`
+      : `<div class="pv"><span class="pv-label">${esc(label)}</span></div>`;
+    const btns = [
+      ...(hasFile ? [`<a class="btn" href="${esc(asset(r.file))}" download>${DL}${u.download}</a>`] : []),
+      ...links.map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${EXT}${esc((l.label||"").trim() || u.open)}</a>`)
+    ].join("");
     return `<div class="card dl-card">
-      <div class="pv">${badge}</div>
+      ${pv}
       <div class="meta">
         ${t(r.cat) ? `<span class="cat">${esc(t(r.cat).trim())}</span>` : ""}
-        <b>${esc(t(r.title))}</b>
+        ${t(r.title) ? `<b>${esc(t(r.title))}</b>` : ""}
         ${t(r.desc) ? `<p>${esc(t(r.desc))}</p>` : ""}
-        <div class="act"><a class="btn" ${attrs}>${isLink ? EXT : DL}${isLink ? u.open : u.download}</a>
-          ${(!isLink && r.bytes) ? `<span class="sz">${fmtBytes(r.bytes)}</span>` : ""}</div>
+        <div class="act">${btns}
+          ${(hasFile && r.bytes) ? `<span class="sz">${fmtBytes(r.bytes)}</span>` : ""}</div>
       </div>
     </div>`; }).join("")}</div>`;
 }

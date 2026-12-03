@@ -388,8 +388,9 @@ function renderColors(){
 }
 
 /* ---------- resources (with file upload) ---------- */
+function resImgSrc(r){ return !r.img ? "" : (/^(https?:|data:)/.test(r.img) ? r.img : r.img); }
 function resRow(r,i){
-  const isLink = r.url != null;   // link = the url field exists (even if still empty)
+  const isLink = !r.file && (r.url != null || Array.isArray(r.links));
   const cur=r.file?`<span class="cur">${r.file.split("/").pop()}</span>`:`<span class="cur" style="color:var(--bad)">אין קובץ עדיין</span>`;
   const fileUI=`
     <label>קובץ</label>
@@ -398,11 +399,26 @@ function resRow(r,i){
       <span class="new" data-newlabel="${i}"></span>
       <label class="btn sm ghost" style="margin:0;cursor:pointer">בחירת קובץ<input type="file" data-rfile="${i}" hidden></label>
     </div>`;
+  const links=(r.links||[]);
   const linkUI=`
-    <label>🔗 כתובת הלינק (URL)</label>
-    <input type="text" dir="ltr" data-r="${i}.url" placeholder="https://www.figma.com/file/…" style="border-color:var(--accent)">
-    <label>תווית לכפתור <span style="color:var(--ink3);font-weight:400">(למשל Figma / Drive · ברירת מחדל: LINK)</span></label>
-    <input type="text" dir="ltr" data-r="${i}.ext" placeholder="Figma">`;
+    <label>🔗 לינקים <span style="color:var(--ink3);font-weight:400">(כל לינק = כפתור בכרטיסיה)</span></label>
+    ${links.map((l,k)=>`
+    <div class="row2" style="grid-template-columns:1fr 2.4fr auto;align-items:end">
+      <div><label>טקסט הכפתור</label><input type="text" dir="ltr" data-r="${i}.links.${k}.label" placeholder="Notion / Drive"></div>
+      <div><label>כתובת (URL)</label><input type="text" dir="ltr" data-r="${i}.links.${k}.url" placeholder="https://…" style="border-color:var(--accent)"></div>
+      <button class="btn sm danger" data-ldel="${i}.${k}" style="margin-bottom:2px">✕</button>
+    </div>`).join("")}
+    <button class="btn sm ghost" data-ladd="${i}">+ הוספת לינק</button>`;
+  const img=resImgSrc(r);
+  const imgUI=`
+    <label>תמונה לכרטיסיה <span style="color:var(--ink3);font-weight:400">(לא חובה — בלי תמונה מוצג שם הכרטיסיה)</span></label>
+    <div class="filebox" style="flex-wrap:wrap">
+      ${img?`<img src="${img.startsWith("http")||img.startsWith("data:")?img:img}" data-imgprev="${i}" style="height:56px;border-radius:8px;object-fit:cover;max-width:120px">`:`<span class="cur" data-imgprev="${i}">אין תמונה</span>`}
+      <span class="new" data-imglabel="${i}"></span>
+      ${isLink?`<button class="btn sm" data-rauto="${i}">🪄 משיכה אוטומטית מהלינק</button>`:""}
+      <label class="btn sm ghost" style="margin:0;cursor:pointer">העלאת תמונה<input type="file" accept="image/*" data-rimg="${i}" hidden></label>
+      ${img?`<button class="btn sm danger" data-rimgdel="${i}">הסרה</button>`:""}
+    </div>`;
   return `
   <div class="item">
     <button class="btn sm danger del" data-rdel="${i}">מחיקה</button>
@@ -411,6 +427,8 @@ function resRow(r,i){
       <option value="file" ${!isLink?"selected":""}>קובץ להורדה</option>
       <option value="link" ${isLink?"selected":""}>לינק (פיגמה / מערכת חיצונית)</option>
     </select>
+    <label>שם הכרטיסיה <span style="color:var(--ink3);font-weight:400">(הטקסט הגדול למעלה, למשל Font / Logos)</span></label>
+    <input type="text" dir="ltr" data-r="${i}.label" placeholder="${(r.ext||"").replace(/"/g,"")||"Font"}">
     <div class="row2">
       <div><label>קטגוריה (עברית)</label><input type="text" data-r="${i}.cat.he" placeholder="עיצוב"></div>
       <div><label>קטגוריה (אנגלית)</label><input type="text" dir="ltr" data-r="${i}.cat.en" placeholder="Design"></div>
@@ -424,10 +442,38 @@ function resRow(r,i){
       <div><label>תיאור (אנגלית)</label><textarea dir="ltr" data-r="${i}.desc.en"></textarea></div>
     </div>
     ${isLink?linkUI:fileUI}
+    ${imgUI}
   </div>`;
 }
+/* old single-url items → links[] */
+function migrateRes(){ (DATA.resources||[]).forEach(r=>{ if(r.url!=null && !Array.isArray(r.links)){ r.links=[{label:"",url:r.url}]; delete r.url; } }); }
+/* auto preview image from a link: og:image, otherwise a screenshot (microlink) */
+async function autoImage(i){
+  const r=DATA.resources[i]; const url=((r.links||[]).find(l=>l.url)||{}).url;
+  const lab=$(`[data-imglabel="${i}"]`);
+  if(!url){ lab.textContent="אין לינק למשוך ממנו"; return; }
+  lab.textContent="מושך תמונה…";
+  try{
+    const q=u=>fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}${u}`).then(x=>x.json());
+    let j=await q(""); let src=j?.data?.image?.url;
+    if(!src){ j=await q("&screenshot=true&viewport.width=1280&viewport.height=800"); src=j?.data?.screenshot?.url; }
+    if(!src) throw new Error("no image");
+    // try to store a copy in the repo; if the host blocks it, keep the remote URL
+    try{
+      const blob=await fetch(src).then(x=>{ if(!x.ok) throw 0; return x.blob(); });
+      const extn=(blob.type.split("/")[1]||"jpg").replace("jpeg","jpg").replace(/[^a-z]/g,"");
+      const rp=(DATA.github&&DATA.github.resourcesPath)||"assets/resources";
+      const path=`${rp}/thumbs/${slugify((r.label||r.ext||r.title?.en||"card")+"-"+i)}.${extn}`;
+      pending.set(path,{b64:bufToB64(await blob.arrayBuffer()),label:path.split("/").pop()});
+      r.img=path; r._imgPreview=URL.createObjectURL(blob);
+    }catch(e){ r.img=src; }
+    renderResources(); $(`[data-imglabel="${i}"]`).textContent="✓ נמשכה תמונה — תישמר בשמירה";
+  }catch(e){ lab.textContent="לא נמצאה תמונה (דף פרטי / דורש התחברות?) — אפשר להעלות ידנית"; }
+}
 function renderResources(){
+  migrateRes();
   const box=$("#res-list"); box.innerHTML=(DATA.resources||[]).map((r,i)=>resRow(r,i)).join("");
+  (DATA.resources||[]).forEach((r,i)=>{ const p=box.querySelector(`img[data-imgprev="${i}"]`); if(p && r._imgPreview) p.src=r._imgPreview; });
   box.querySelectorAll("[data-r]").forEach(el=>{
     const [i,...rest]=el.dataset.r.split("."); const path=rest.join(".");
     el.value=get(DATA.resources[i],path)??"";
@@ -435,9 +481,21 @@ function renderResources(){
   });
   box.querySelectorAll("[data-rkind]").forEach(sel=>sel.onchange=()=>{
     const i=+sel.dataset.rkind, r=DATA.resources[i];
-    if(sel.value==="link"){ delete r.file; delete r.bytes; if(r.url==null) r.url=""; if(!r.ext) r.ext=""; }
-    else { delete r.url; if(!r.file){ r.ext=""; } }
+    if(sel.value==="link"){ delete r.file; delete r.bytes; delete r.url; if(!Array.isArray(r.links)||!r.links.length) r.links=[{label:"",url:""}]; }
+    else { delete r.url; delete r.links; if(!r.file){ r.ext=""; } }
     renderResources();
+  });
+  box.querySelectorAll("[data-ladd]").forEach(b=>b.onclick=()=>{ const r=DATA.resources[+b.dataset.ladd]; (r.links=r.links||[]).push({label:"",url:""}); renderResources(); });
+  box.querySelectorAll("[data-ldel]").forEach(b=>b.onclick=()=>{ const [i,k]=b.dataset.ldel.split(".").map(Number); DATA.resources[i].links.splice(k,1); renderResources(); });
+  box.querySelectorAll("[data-rauto]").forEach(b=>b.onclick=()=>autoImage(+b.dataset.rauto));
+  box.querySelectorAll("[data-rimgdel]").forEach(b=>b.onclick=()=>{ const r=DATA.resources[+b.dataset.rimgdel]; delete r.img; delete r._imgPreview; renderResources(); });
+  box.querySelectorAll("[data-rimg]").forEach(inp=>inp.onchange=async e=>{
+    const i=+inp.dataset.rimg, f=e.target.files[0]; if(!f) return;
+    const rp=(DATA.github&&DATA.github.resourcesPath)||"assets/resources";
+    const path=`${rp}/thumbs/${slugify(f.name)}`;
+    pending.set(path,{b64:bufToB64(await f.arrayBuffer()),label:f.name});
+    DATA.resources[i].img=path; DATA.resources[i]._imgPreview=URL.createObjectURL(f);
+    renderResources(); $(`[data-imglabel="${i}"]`).textContent="✓ תמונה חדשה — תעלה בשמירה";
   });
   box.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{ DATA.resources.splice(+b.dataset.rdel,1); renderResources(); });
   box.querySelectorAll("[data-rfile]").forEach(inp=>inp.onchange=async e=>{
@@ -616,7 +674,7 @@ function renderImagery(){
 }
 
 /* ---------- advanced ---------- */
-function renderJSON(){ $("#json-edit").value=JSON.stringify(DATA,null,2); }
+function renderJSON(){ $("#json-edit").value=JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2); }
 
 function renderAll(){ bindFields(); renderHero(); renderMood(); renderAction(); renderColors(); renderResources(); renderVoice(); renderImagery(); renderJSON(); drawLogo(); }
 
@@ -633,7 +691,7 @@ async function saveAll(){
     }
     // 2) write content.json
     logln("שומר data/content.json");
-    await ghPut("data/content.json",utf8ToB64(JSON.stringify(DATA,null,2)),"Update brand content via admin panel");
+    await ghPut("data/content.json",utf8ToB64(JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2)),"Update brand content via admin panel");
     pending.clear();
     $$("[data-newlabel]").forEach(s=>s.textContent="");
     status("נשמר בהצלחה ✓ — האתר יתעדכן בתוך דקה","ok");
@@ -669,7 +727,7 @@ $("#add-img").onclick=()=>{ DATA.imagery=DATA.imagery||[]; DATA.imagery.push({ok
 /* ---------- advanced buttons ---------- */
 $("#json-apply").onclick=()=>{ try{ DATA=JSON.parse($("#json-edit").value); renderAll(); status("ה‑JSON הוחל","ok"); }catch(e){ status("JSON לא תקין: "+e.message,"err"); } };
 $("#json-refresh").onclick=renderJSON;
-$("#dl-json").onclick=()=>{ const b=new Blob([JSON.stringify(DATA,null,2)],{type:"application/json"});
+$("#dl-json").onclick=()=>{ const b=new Blob([JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2)],{type:"application/json"});
   const a=Object.assign(document.createElement("a"),{href:URL.createObjectURL(b),download:"content.json"}); a.click(); };
 
 /* ---------- tabs ---------- */

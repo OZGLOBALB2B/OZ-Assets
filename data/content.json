@@ -410,7 +410,8 @@
       },
       "file": "assets/resources/Ploni-Fonts.zip",
       "ext": "ZIP",
-      "bytes": 757906
+      "bytes": 757906,
+      "label": "Font"
     },
     {
       "id": "print",
@@ -428,7 +429,8 @@
       },
       "file": "assets/logo/OZ-logo-global-cmyk.ai",
       "ext": "AI",
-      "bytes": 1436676
+      "bytes": 1436676,
+      "label": "Logos"
     },
     {
       "cat": {
@@ -493,7 +495,16 @@
         "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
       },
       "ext": "Notion Brain",
-      "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+      "links": [
+        {
+          "label": "Notion",
+          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+        },
+        {
+          "label": "Drive",
+          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+        }
+      ]
     }
   ],
   "copy": {
