@@ -463,7 +463,12 @@
         "en": "Figma file with all the oz blog assets "
       },
       "ext": "Figma",
-      "url": "https://www.figma.com/design/LctyMerRUB9EPy8jkGx58k/Blog-Banners?node-id=4007-2&t=xZwckmNYRQ1XJ31t-1"
+      "links": [
+        {
+          "label": "",
+          "url": "https://www.figma.com/design/LctyMerRUB9EPy8jkGx58k/Blog-Banners?node-id=4007-2&t=xZwckmNYRQ1XJ31t-1"
+        }
+      ]
     },
     {
       "cat": {
@@ -479,7 +484,12 @@
         "en": "Icon generate system"
       },
       "ext": "Icons system",
-      "url": "https://ozicon.vercel.app/"
+      "links": [
+        {
+          "label": "",
+          "url": "https://ozicon.vercel.app/"
+        }
+      ]
     },
     {
       "cat": {
@@ -505,6 +515,29 @@
           "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
         }
       ]
+    },
+    {
+      "cat": {
+        "he": "השראה",
+        "en": "Inspiration"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "מאגר השראות ולינקים במגוון תחומים מותאם ומונגש לסוכני Ai",
+        "en": "A repository of inspiration and links across various fields, tailored and accessible for AI agents."
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "NoFomo",
+          "url": "https://nofomohub.vercel.app/"
+        }
+      ],
+      "label": "NoFomo",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-11_39_48-AM.png"
     }
   ],
   "copy": {
