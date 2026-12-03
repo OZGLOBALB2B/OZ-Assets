@@ -108,7 +108,7 @@ main > section:not(#cover)::after{content:"";position:absolute;inset:0;z-index:-
 .card{position:relative;background:linear-gradient(180deg,rgba(23,10,102,.75),rgba(10,0,63,.9));border:1px solid rgba(244,243,251,.08)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(160deg,rgba(131,212,41,.55),rgba(91,43,224,.35) 40%,transparent 70%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;transition:opacity .25s}
+  padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;transition:opacity .25s}
 .card:hover::before{opacity:1}
 .card.outline::before{display:none}
 
@@ -368,6 +368,31 @@ footer .legal{font-size:12.5px;color:var(--faint)}
   .pair{grid-template-columns:1fr}.pair .say{border-inline-end:0;border-bottom:1px solid var(--line)}
   section{padding-inline:22px}
 }
+/* ---------- resource cards: hover ---------- */
+.dl-grid{perspective:1200px}
+.dl-card{position:relative;isolation:isolate;--mx:50%;--my:30%;--rx:0deg;--ry:0deg;
+  transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
+.dl-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:3;pointer-events:none;
+  background:radial-gradient(340px circle at var(--mx) var(--my),#83D429 0%,#83D429 18%,rgba(131,212,41,.4) 50%,rgba(244,243,251,.1) 80%);
+  padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .35s}
+.dl-card::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2;pointer-events:none;
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(131,212,41,.16),rgba(91,43,224,.10) 45%,transparent 70%);
+  opacity:0;transition:opacity .35s}
+.dl-card .pv .pv-label{display:inline-block;transition:transform .5s cubic-bezier(.2,.8,.2,1),text-shadow .5s}
+.dl-card .pv.has-img img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.dl-card .btn{position:relative;z-index:4}
+@media (hover:hover){
+  .dl-card:hover{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.65),0 0 0 1px rgba(131,212,41,.18),0 18px 50px -24px rgba(131,212,41,.45)}
+  .dl-card:hover::before,.dl-card:hover::after{opacity:1}
+  .dl-card:hover .pv .pv-label{transform:scale(1.08);text-shadow:0 0 32px rgba(131,212,41,.6)}
+  .dl-card:hover .pv.has-img img{transform:scale(1.06)}
+  .dl-card:hover .pv.has-img .pv-label{transform:translateY(-3px)}
+}
+.dl-card:focus-within::before{opacity:1}
+@media (prefers-reduced-motion:reduce){.dl-card,.dl-card:hover{transform:none!important}.dl-card .pv .pv-label,.dl-card .pv img{transform:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media print{.nav,.menu-btn,.scrim,.controls,.formats{display:none!important}main{margin:0}}
 </style>
@@ -1722,6 +1747,22 @@ function bodyResources(){
       </div>
     </div>`; }).join("")}</div>`;
 }
+
+/* ---------- resource cards: cursor spotlight + tilt ---------- */
+(function(){
+  if(!matchMedia("(hover:hover)").matches) return;
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".dl-card"); if(!c) return;
+    const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    c.style.setProperty("--mx", (x*100).toFixed(1) + "%"); c.style.setProperty("--my", (y*100).toFixed(1) + "%");
+    if(!still){ c.style.setProperty("--ry", ((x - .5) * 6).toFixed(2) + "deg"); c.style.setProperty("--rx", ((.5 - y) * 6).toFixed(2) + "deg"); }
+  }, {passive:true});
+  document.addEventListener("pointerout", e => {
+    const c = e.target.closest && e.target.closest(".dl-card"); if(!c || c.contains(e.relatedTarget)) return;
+    c.style.setProperty("--rx","0deg"); c.style.setProperty("--ry","0deg");
+  }, {passive:true});
+})();
 
 /* ---------- active link while scrolling ---------- */
 let raf;
