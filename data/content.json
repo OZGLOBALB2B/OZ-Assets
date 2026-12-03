@@ -698,16 +698,6 @@
           "he": "הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.",
           "en": "The digital brand guidelines we built for our clients. Click a card to open the guideline."
         }
-      },
-      "videoBg": {
-        "title": {
-          "he": "רקעים לשיחות וידאו",
-          "en": "Video call backgrounds"
-        },
-        "lede": {
-          "he": "רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.",
-          "en": "Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder."
-        }
       }
     },
     "footContact": {
@@ -1023,9 +1013,5 @@
       "vercel": "",
       "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
     }
-  ],
-  "videoBg": {
-    "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
-    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
-  }
+  ]
 }
