@@ -688,6 +688,16 @@
           "he": "ספריית האייקונים של OZ, מבוססת Lucide. בוחרים צבע, מחפשים ומורידים SVG.",
           "en": "OZ’s icon library, based on Lucide. Pick a colour, search, download SVG."
         }
+      },
+      "clients": {
+        "title": {
+          "he": "גיידליינים דיגיטליים",
+          "en": "Digital guidelines"
+        },
+        "lede": {
+          "he": "הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.",
+          "en": "The digital brand guidelines we built for our clients. Click a card to open the guideline."
+        }
       }
     },
     "footContact": {
@@ -931,5 +941,77 @@
     ],
     "default": "#83D429",
     "stroke": 2
-  }
+  },
+  "clients": [
+    {
+      "name": {
+        "he": "Atlantium",
+        "en": "Atlantium"
+      },
+      "logo": "assets/clients/atlantium.svg",
+      "url": "https://atlantiumbrandassets.vercel.app/",
+      "vercel": "https://atlantiumbrandassets.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/Atlantium-Brand-Assets"
+    },
+    {
+      "name": {
+        "he": "Galcon-Sentek",
+        "en": "Galcon-Sentek"
+      },
+      "logo": "assets/clients/galcon-sentek.svg",
+      "url": "https://galconsentekbrandguide.vercel.app/",
+      "vercel": "https://galconsentekbrandguide.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/Galcon-Sentek-Brand-Guideline"
+    },
+    {
+      "name": {
+        "he": "Cust2Mate",
+        "en": "Cust2Mate"
+      },
+      "logo": "assets/clients/cust2mate.svg",
+      "url": "https://ozglobalb2b.github.io/Cust2MateBrandAssets/",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/Cust2MateBrandAssets"
+    },
+    {
+      "name": {
+        "he": "Package.ai",
+        "en": "Package.ai"
+      },
+      "logo": "assets/clients/package-ai.svg",
+      "url": "https://packageai-brand-guideline-package-a.vercel.app/",
+      "vercel": "https://packageai-brand-guideline-package-a.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/package.ai-brand-guideline"
+    },
+    {
+      "name": {
+        "he": "פרס החדשנות · ClearSky",
+        "en": "Innovation Prize · ClearSky"
+      },
+      "logo": "assets/clients/clearsky.svg",
+      "url": "",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/ClearSky-BrandGuideline"
+    },
+    {
+      "name": {
+        "he": "Spectrum Dynamics (SCD)",
+        "en": "Spectrum Dynamics (SCD)"
+      },
+      "logo": "assets/clients/scd.svg",
+      "url": "https://scd-brand-guideline.vercel.app/",
+      "vercel": "https://scd-brand-guideline.vercel.app/",
+      "git": "https://github.com/OZGLOBALB2B/SCD-Brand-Guideline"
+    },
+    {
+      "name": {
+        "he": "DOLAV",
+        "en": "DOLAV"
+      },
+      "logo": "assets/clients/dolav.png",
+      "url": "",
+      "vercel": "",
+      "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
+    }
+  ]
 }

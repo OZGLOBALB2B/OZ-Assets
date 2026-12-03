@@ -85,6 +85,7 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
     <button data-tab="resources">חומרים להורדה</button>
     <button data-tab="mood">תמונות אווירה</button>
     <button data-tab="action">המותג בפעולה</button>
+    <button data-tab="clients">גיידליינים ללקוחות</button>
     <button data-tab="voice">טון דיבור</button>
     <button data-tab="imagery">אימג'רי</button>
     <button data-tab="advanced">מתקדם / JSON</button>
@@ -208,6 +209,26 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
     <div class="card">
       <div id="act-list"></div>
       <button class="addbtn" id="add-act">+ הוספת פריט</button>
+    </div>
+  </section>
+
+  <!-- CLIENT GUIDELINES -->
+  <section class="panel" data-panel="clients">
+    <div class="card">
+      <h3>גיידליינים דיגיטליים ללקוחות</h3>
+      <p class="hint">כל כרטיס מציג את הלוגו של הלקוח. לחיצה על הכרטיס פותחת את "קישור לגיידליין" (אם הוא ריק — Vercel, ואם גם הוא ריק — GitHub). כפתור Vercel מוצג רק כשיש קישור.</p>
+      <div class="row2">
+        <div><label>כותרת הסעיף (עברית)</label><input type="text" data-bind="copy.sections.clients.title.he"></div>
+        <div><label>כותרת הסעיף (אנגלית)</label><input type="text" dir="ltr" data-bind="copy.sections.clients.title.en"></div>
+      </div>
+      <div class="bil">
+        <div><label>שורת הסבר (עברית)</label><textarea data-bind="copy.sections.clients.lede.he"></textarea></div>
+        <div><label>שורת הסבר (אנגלית)</label><textarea dir="ltr" data-bind="copy.sections.clients.lede.en"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div id="cl-list"></div>
+      <button class="addbtn" id="add-cl">+ הוספת לקוח</button>
     </div>
   </section>
 
@@ -615,6 +636,50 @@ function renderAction(){
   });
 }
 
+function renderClients(){
+  DATA.clients=DATA.clients||[];
+  const box=$("#cl-list");
+  box.innerHTML=DATA.clients.map((x,i)=>`
+  <div class="item">
+    <button class="btn sm danger del" data-cdel="${i}">מחיקה</button>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button class="btn sm ghost" data-cup="${i}" ${i===0?"disabled":""} title="למעלה">↑</button>
+      <button class="btn sm ghost" data-cdown="${i}" ${i===DATA.clients.length-1?"disabled":""} title="למטה">↓</button>
+    </div>
+    <div class="row2">
+      <div><label>שם הלקוח (עברית)</label><input type="text" data-c="${i}.name.he"></div>
+      <div><label>שם הלקוח (אנגלית)</label><input type="text" dir="ltr" data-c="${i}.name.en"></div>
+    </div>
+    <label>לוגו (SVG / PNG על רקע שקוף — מוצג על משטח לבן)</label>
+    <input type="text" dir="ltr" data-c="${i}.logo" placeholder="assets/clients/… או https://…">
+    <div class="filebox"><span class="cur">${x.logo?x.logo.split("/").pop():"אין לוגו"}</span><span class="new" data-cnew="${i}"></span>
+      <label class="btn sm ghost" style="margin:0;cursor:pointer">העלאת לוגו<input type="file" accept="image/svg+xml,image/png,image/webp,image/jpeg" data-cfile="${i}" hidden></label></div>
+    <label>קישור לגיידליין (הכתובת שנפתחת בלחיצה על הכרטיס)</label>
+    <input type="text" dir="ltr" data-c="${i}.url" placeholder="https://…">
+    <div class="row2">
+      <div><label>קישור Vercel (לא חובה)</label><input type="text" dir="ltr" data-c="${i}.vercel" placeholder="https://….vercel.app"></div>
+      <div><label>קישור GitHub</label><input type="text" dir="ltr" data-c="${i}.git" placeholder="https://github.com/OZGLOBALB2B/…"></div>
+    </div>
+  </div>`).join("");
+  box.querySelectorAll("[data-c]").forEach(el=>{
+    const [i,...rest]=el.dataset.c.split("."); const path=rest.join(".");
+    el.value=get(DATA.clients[i],path)??"";
+    el.oninput=()=>set(DATA.clients[i],path,el.value.trim());
+  });
+  const mv=(i,d)=>{ const a=DATA.clients; [a[i],a[i+d]]=[a[i+d],a[i]]; renderClients(); };
+  box.querySelectorAll("[data-cup]").forEach(b=>b.onclick=()=>mv(+b.dataset.cup,-1));
+  box.querySelectorAll("[data-cdown]").forEach(b=>b.onclick=()=>mv(+b.dataset.cdown,1));
+  box.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{ DATA.clients.splice(+b.dataset.cdel,1); renderClients(); });
+  box.querySelectorAll("[data-cfile]").forEach(inp=>inp.onchange=async e=>{
+    const i=+inp.dataset.cfile, f=e.target.files[0]; if(!f) return;
+    const path=`assets/clients/${slugify(f.name)}`;
+    pending.set(path,{b64:bufToB64(await f.arrayBuffer()),label:f.name});
+    DATA.clients[i].logo=path;
+    box.querySelector(`[data-c="${i}.logo"]`).value=path;
+    box.querySelector(`[data-cnew="${i}"]`).textContent=`✓ ${f.name} — יעלה בשמירה`;
+  });
+}
+
 /* ---------- voice ---------- */
 function renderVoice(){
   DATA.voice=DATA.voice||{traits:[],pairs:[]};
@@ -676,7 +741,7 @@ function renderImagery(){
 /* ---------- advanced ---------- */
 function renderJSON(){ $("#json-edit").value=JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2); }
 
-function renderAll(){ bindFields(); renderHero(); renderMood(); renderAction(); renderColors(); renderResources(); renderVoice(); renderImagery(); renderJSON(); drawLogo(); }
+function renderAll(){ bindFields(); renderHero(); renderMood(); renderAction(); renderClients(); renderColors(); renderResources(); renderVoice(); renderImagery(); renderJSON(); drawLogo(); }
 
 /* ---------- save ---------- */
 async function saveAll(){
@@ -719,6 +784,7 @@ $("#mood-add").onchange=async e=>{
   e.target.value=""; renderMood(); status(`נוספו תמונות — ייעלו בשמירה`,"ok");
 };
 $("#add-act").onclick=()=>{ DATA.inAction=DATA.inAction||[]; DATA.inAction.push({img:"",title:{he:"",en:""},desc:{he:"",en:""}}); renderAction(); };
+$("#add-cl").onclick=()=>{ DATA.clients=DATA.clients||[]; DATA.clients.push({name:{he:"",en:""},logo:"",url:"",vercel:"",git:""}); renderClients(); };
 $("#add-res").onclick=()=>{ DATA.resources=DATA.resources||[]; DATA.resources.push({cat:{he:"",en:""},title:{he:"",en:""},desc:{he:"",en:""},file:"",ext:""}); renderResources(); };
 $("#add-trait").onclick=()=>{ DATA.voice=DATA.voice||{traits:[],pairs:[]}; DATA.voice.traits.push({name:{he:"",en:""},desc:{he:"",en:""}}); renderVoice(); };
 $("#add-pair").onclick=()=>{ DATA.voice=DATA.voice||{traits:[],pairs:[]}; DATA.voice.pairs.push({say:{he:"",en:""},dont:{he:"",en:""}}); renderVoice(); };
