@@ -114,6 +114,22 @@ main > section:not(#cover)::after{content:"";position:absolute;inset:0;z-index:-
 
 /* ---------- brand in action (images from ozglobalb2b.com) ---------- */
 .action{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#video-bg .grid-top{margin-top:18px}
+.vbg{position:relative;aspect-ratio:2.2/1;border-radius:var(--r);overflow:hidden;background:#8BD336;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.vbg > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+html[dir="ltr"] .vbg > img{transform:scaleX(-1)}
+.vbg .ov{position:absolute;inset-block:0;inset-inline-start:0;width:min(52%,580px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:clamp(28px,4.5vw,64px);color:var(--accent-ink)}
+.vbg .ov h2{color:var(--accent-ink);margin:0 0 -4px;font-size:clamp(30px,3.4vw,52px);line-height:1.05}
+.vbg .ov p{font-size:clamp(16px,1.4vw,20px);line-height:1.45;font-weight:400;margin:0}
+.vbg .ov .meta{font-size:13.5px;font-weight:500;opacity:.72}
+.vbg .go{display:inline-flex;align-items:center;gap:10px;background:var(--accent-ink);color:#fff;border-radius:var(--r-s);padding:12px 20px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.vbg .go:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(15,1,86,.7)}
+.vbg .go svg{width:18px;height:18px}
+@media (max-width:760px){
+  .vbg{aspect-ratio:auto;display:flex;flex-direction:column}
+  .vbg > img{position:static;aspect-ratio:16/9;height:auto}
+  .vbg .ov{position:static;width:auto;padding:22px 22px 26px;gap:14px}
+}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .cl-card{overflow:hidden;padding:0;display:flex;flex-direction:column;transition:transform .25s ease}
 .cl-card:hover{transform:translateY(-3px)}
@@ -1091,6 +1107,16 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
      "he": "הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.",
      "en": "The digital brand guidelines we built for our clients. Click a card to open the guideline."
     }
+   },
+   "videoBg": {
+    "title": {
+     "he": "רקעים לשיחות וידאו",
+     "en": "Video call backgrounds"
+    },
+    "lede": {
+     "he": "רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.",
+     "en": "Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder."
+    }
    }
   },
   "footContact": {
@@ -1406,14 +1432,19 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
    "vercel": "",
    "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
   }
- ]
+ ],
+ "videoBg": {
+  "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
+  "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
+ }
 }/*__END__*/;
 let BRAND = DEFAULT_CONTENT;
 
 const UI = {
   he:{ title:"נכסי המותג", docName:"נכסי המותג",
        groups:{logo:"לוגו",identity:"זהות",resources:"HUB",clients:"לקוחות"},
-       nav:{logos:"איזו גרסה על איזה רקע",versions:"גרסאות הלוגו",usage:"כללי שימוש",colors:"צבעים",type:"טיפוגרפיה",voice:"טון דיבור",imagery:"אימג'רי",resources:"ארגז הכלים",action:"המותג בפעולה",mood:"תמונות אווירה",icons:"אייקונים",clients:"גיידליינים דיגיטליים"},
+       nav:{logos:"איזו גרסה על איזה רקע",versions:"גרסאות הלוגו",usage:"כללי שימוש",colors:"צבעים",type:"טיפוגרפיה",voice:"טון דיבור",imagery:"אימג'רי",resources:"ארגז הכלים",action:"המותג בפעולה",mood:"תמונות אווירה",icons:"אייקונים",clients:"גיידליינים דיגיטליים",videoBg:"רקעים לשיחות וידאו"},
+       videoBgLede:"רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.", vbgDl:"להורדת הרקעים מהדרייב", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
        clientsLede:"הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.", clOpen:"לגיידליין", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"חיפוש אייקון — בעברית או באנגלית", icColor:"צבע", icCount:n=>`${n} אייקונים`, icNone:"לא נמצאו אייקונים. נסו מילה אחרת באנגלית.", icMore:"Load more", icMoreOf:(a,b)=>`מוצגים ${a} מתוך ${b}`, icLoading:"טוען את ספריית האייקונים…", icFail:"לא הצלחתי לטעון את ספריית האייקונים. נסו לרענן.", icDl:"הורדת SVG", icCopy:"העתקת קוד SVG", icCopied:"קוד ה‑SVG הועתק", icSize:"גודל", icStroke:"עובי קו", icPick:"בחרו אייקון מהרשימה", icNote:"מבוסס על ספריית Lucide (רישיון ISC).",
        dlAllImg:"הורדת כל התמונות", zipping:n=>`מכין ZIP של ${n} תמונות…`, zipped:"ה‑ZIP ירד", zipFail:"לא הצלחתי לארוז את כל התמונות — אפשר להוריד אותן אחת־אחת", prev:"הקודמת", next:"הבאה", closeLb:"סגירה",
@@ -1436,7 +1467,8 @@ const UI = {
        pngFail:"ייצוא PNG נכשל — הורידו את ה‑SVG" },
   en:{ title:"Brand assets", docName:"Brand assets",
        groups:{logo:"Logo",identity:"Identity",resources:"HUB",clients:"Clients"},
-       nav:{logos:"Which version, which background",versions:"Logo versions",usage:"Usage",colors:"Colours",type:"Typography",voice:"Voice",imagery:"Imagery",resources:"The toolkit",action:"The brand in action",mood:"Mood imagery",icons:"Icons",clients:"Digital guidelines"},
+       nav:{logos:"Which version, which background",versions:"Logo versions",usage:"Usage",colors:"Colours",type:"Typography",voice:"Voice",imagery:"Imagery",resources:"The toolkit",action:"The brand in action",mood:"Mood imagery",icons:"Icons",clients:"Digital guidelines",videoBg:"Video call backgrounds"},
+       videoBgLede:"Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder.", vbgDl:"Download from Drive", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
        clientsLede:"The digital brand guidelines we built for our clients. Click a card to open the guideline.", clOpen:"Open guideline", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"Search icons", icColor:"Colour", icCount:n=>`${n} icons`, icNone:"No icons found. Try another word.", icMore:"Load more", icMoreOf:(a,b)=>`Showing ${a} of ${b}`, icLoading:"Loading the icon library…", icFail:"Couldn’t load the icon library. Try refreshing.", icDl:"Download SVG", icCopy:"Copy SVG code", icCopied:"SVG code copied", icSize:"Size", icStroke:"Stroke", icPick:"Pick an icon from the list", icNote:"Based on the Lucide library (ISC licence).",
        dlAllImg:"Download all images", zipping:n=>`Packing ${n} images…`, zipped:"ZIP downloaded", zipFail:"Couldn’t pack the images — download them one by one", prev:"Previous", next:"Next", closeLb:"Close",
@@ -1504,6 +1536,7 @@ const STRUCTURE = [
     {id:"type", has:() => (BRAND.typography||[]).length, title:() => sec("type"), lede:() => t(BRAND.copy?.sections?.type?.lede) || U().typeLede, body:bodyType},
     {id:"voice", has:() => (BRAND.voice?.traits||[]).length || (BRAND.voice?.pairs||[]).length, title:() => sec("voice"), lede:() => t(BRAND.copy?.sections?.voice?.lede), body:bodyVoice},
     {id:"icons", has:() => true, title:() => sec("icons") || U().nav.icons, lede:() => t(BRAND.copy?.sections?.icons?.lede), body:bodyIcons},
+    {id:"video-bg", has:() => !!(BRAND.videoBg?.image || BRAND.videoBg?.url), title:() => sec("videoBg"), lede:() => "", inCard:true, body:bodyVideoBg},
     {id:"mood", has:() => (BRAND.mood||[]).length, title:() => sec("mood") || U().nav.mood, lede:() => t(BRAND.copy?.sections?.mood?.lede), body:bodyMood},
     {id:"in-action", has:() => actionItems().length, title:() => sec("inAction") || U().nav.action, lede:() => t(BRAND.copy?.sections?.inAction?.lede) || U().actionLede, body:bodyAction},
     {id:"imagery", has:() => (BRAND.imagery||[]).length, title:() => sec("imagery"), lede:() => t(BRAND.copy?.sections?.imagery?.lede), body:bodyImagery}
@@ -1558,7 +1591,7 @@ function render(){
     ${groups.map(gr => gr.items.map(i => `
     <section id="${i.id}"><div class="wrap">
       <div class="eyebrow">${u.groups[gr.g]}</div>
-      <h2>${esc(i.title())}</h2>
+      ${i.inCard ? "" : `<h2>${esc(i.title())}</h2>`}
       ${i.lede() ? `<p class="lead">${esc(i.lede())}</p>` : ""}
       <div class="grid-top">${i.body()}</div>
     </div></section>`).join("")).join("")}
@@ -1657,6 +1690,21 @@ const ACTION_DEFAULT = [
 const actionItems = () => Array.isArray(BRAND.inAction)
   ? BRAND.inAction.filter(x => x && x.img)
   : U().action.map(([h,p],i) => ({img:ACTION_DEFAULT[i], title:h, desc:p}));
+
+/* ---------- video call backgrounds (content.json → "videoBg", editable in admin) ---------- */
+function bodyVideoBg(){
+  const v = BRAND.videoBg || {}, u = U(), meta = t(v.meta) || u.vbgMeta;
+  const lede = t(BRAND.copy?.sections?.videoBg?.lede) || u.videoBgLede;
+  return `<div class="vbg">
+    ${v.image ? `<img src="${esc(asset(v.image))}" alt="" loading="lazy">` : ""}
+    <div class="ov">
+      <h2>${esc(sec("videoBg"))}</h2>
+      ${lede ? `<p>${esc(lede)}</p>` : ""}
+      <span class="meta" dir="ltr">${esc(meta)}</span>
+      ${v.url ? `<a class="go" href="${esc(v.url)}" target="_blank" rel="noopener">${DL}<span>${esc(t(v.button) || u.vbgDl)}</span></a>` : ""}
+    </div>
+  </div>`;
+}
 
 /* ---------- client digital guidelines (content.json → "clients", editable in admin) ---------- */
 const GH_IC = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>`;

@@ -175,6 +175,24 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
   <!-- MOOD IMAGERY -->
   <section class="panel" data-panel="mood">
     <div class="card">
+      <h3>רקעים לשיחות וידאו</h3>
+      <p class="hint">תמונה אחת לתצוגה באתר וכפתור שמוביל לתיקייה בדרייב עם כל הרקעים. הסעיף מוצג באתר לפני תמונות האווירה.</p>
+      <div class="row2">
+        <div><label>כותרת הסעיף (עברית)</label><input type="text" data-bind="copy.sections.videoBg.title.he"></div>
+        <div><label>כותרת הסעיף (אנגלית)</label><input type="text" dir="ltr" data-bind="copy.sections.videoBg.title.en"></div>
+      </div>
+      <div class="bil">
+        <div><label>שורת הסבר (עברית)</label><textarea data-bind="copy.sections.videoBg.lede.he"></textarea></div>
+        <div><label>שורת הסבר (אנגלית)</label><textarea dir="ltr" data-bind="copy.sections.videoBg.lede.en"></textarea></div>
+      </div>
+      <label>קישור לתיקייה בדרייב</label>
+      <input type="text" dir="ltr" data-bind="videoBg.url" placeholder="https://drive.google.com/drive/folders/…">
+      <label>תמונת התצוגה (16:9)</label>
+      <input type="text" dir="ltr" data-bind="videoBg.image" placeholder="assets/video-bg/…">
+      <div class="filebox"><span class="cur" id="vbg-cur"></span><span class="new" id="vbg-new"></span>
+        <label class="btn sm ghost" style="margin:0;cursor:pointer">החלפת תמונה<input type="file" accept="image/*" id="vbg-file" hidden></label></div>
+    </div>
+    <div class="card">
       <h3>תמונות אווירה</h3>
       <p class="hint">תמונות להורדה בשפה של המותג. בהעלאה נשמר הקובץ המקורי להורדה, ונוצרת אוטומטית תמונה מוקטנת לתצוגה באתר. הראשונה ברשימה מוצגת גדולה.</p>
       <div class="row2">
@@ -534,6 +552,18 @@ function renderResources(){
 }
 
 /* ---------- hero media ---------- */
+function renderVideoBg(){
+  DATA.videoBg=DATA.videoBg||{};
+  $("#vbg-cur").textContent=DATA.videoBg.image?DATA.videoBg.image.split("/").pop():"אין תמונה";
+  $("#vbg-file").onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const path=`assets/video-bg/${slugify(f.name)}`;
+    pending.set(path,{b64:bufToB64(await f.arrayBuffer()),label:f.name});
+    DATA.videoBg.image=path;
+    $('[data-bind="videoBg.image"]').value=path;
+    $("#vbg-new").textContent=`✓ ${f.name} — יעלה בשמירה`;
+  };
+}
 function renderHero(){
   DATA.hero=DATA.hero||{};
   $$("[data-hcur]").forEach(el=>{ const v=DATA.hero[el.dataset.hcur]; el.textContent=v?v.split("/").pop():"—"; });
@@ -741,7 +771,7 @@ function renderImagery(){
 /* ---------- advanced ---------- */
 function renderJSON(){ $("#json-edit").value=JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2); }
 
-function renderAll(){ bindFields(); renderHero(); renderMood(); renderAction(); renderClients(); renderColors(); renderResources(); renderVoice(); renderImagery(); renderJSON(); drawLogo(); }
+function renderAll(){ bindFields(); renderHero(); renderVideoBg(); renderMood(); renderAction(); renderClients(); renderColors(); renderResources(); renderVoice(); renderImagery(); renderJSON(); drawLogo(); }
 
 /* ---------- save ---------- */
 async function saveAll(){
