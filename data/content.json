@@ -1020,8 +1020,8 @@
         "en": "DOLAV"
       },
       "logo": "assets/clients/dolav.png",
-      "url": "https://ozglobalb2b.github.io/Dolav-Brand-Guideline/",
-      "vercel": "",
+      "url": "http://dolav-brand-guideline.vercel.app/",
+      "vercel": "https://vercel.com/oz-global-b2-b/dolav-brand-guideline",
       "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
     }
   ],
