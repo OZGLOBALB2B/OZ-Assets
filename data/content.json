@@ -545,6 +545,29 @@
       ],
       "label": "NoFomo",
       "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-11_39_48-AM.png"
+    },
+    {
+      "cat": {
+        "he": "גאנט פרוייקטים ",
+        "en": "Projetcs Gantt"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "לגאנט",
+          "url": "https://gantt.ozglobalb2b.com/"
+        }
+      ],
+      "label": "OZ Gantt",
+      "img": "assets/resources/thumbs/OZ-Gantt-7.svgxml"
     }
   ],
   "copy": {
