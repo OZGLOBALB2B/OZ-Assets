@@ -575,12 +575,12 @@
     },
     {
       "cat": {
-        "he": "",
-        "en": ""
+        "he": "Ai",
+        "en": "Ai"
       },
       "title": {
-        "he": "",
-        "en": ""
+        "he": "גיידלין שסוכני Ai יודעים לקרוא",
+        "en": "Guideline that AI agents know how to read"
       },
       "desc": {
         "he": "",
@@ -594,7 +594,7 @@
         }
       ],
       "label": "Agentic Brand Guidelines",
-      "img": "assets/resources/thumbs/Agentic-Brand-Guidelines-8.png"
+      "img": "assets/resources/thumbs/Interlocking-Glass-Frames-in-Neon-Light-3.png"
     }
   ],
   "copy": {
