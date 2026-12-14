@@ -572,6 +572,29 @@
       ],
       "label": "OZ Gantt",
       "img": "assets/resources/thumbs/Neon-Hebrew-Gantt-Dashboard.png"
+    },
+    {
+      "cat": {
+        "he": "",
+        "en": ""
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "Go Ai ",
+          "url": "https://agenticguidelines.vercel.app/#s1"
+        }
+      ],
+      "label": "Agentic Brand Guidelines",
+      "img": "assets/resources/thumbs/Agentic-Brand-Guidelines-8.png"
     }
   ],
   "copy": {
