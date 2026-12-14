@@ -346,6 +346,9 @@ html[dir="ltr"] .vbg > img{transform:scaleX(-1)}
 .mood .tile figcaption a{pointer-events:auto;display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:var(--accent);color:var(--accent-ink)}
 .mood .tile figcaption a svg{width:17px;height:17px}
 @media (hover:none){.mood .tile figcaption{opacity:1;transform:none}}
+.mood-more{display:flex;justify-content:center;margin-top:24px}
+.mood-more .btn{padding:12px 22px;font-size:15px}
+.mood-more .btn svg{width:18px;height:18px}
 @media (max-width:980px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.mood{grid-template-columns:1fr}.mood .tile.big{grid-column:auto;grid-row:auto;aspect-ratio:16/9}}
 dialog.lightbox{margin:auto;border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%;color:var(--ink)}
@@ -1446,6 +1449,13 @@ const DEFAULT_CONTENT = /*__CONTENT__*/{
  "videoBg": {
   "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
   "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
+ },
+ "moodMore": {
+  "url": "https://drive.google.com/drive/folders/1__dsFq8LEO6IQ4JPUHTTjDioJDpGn1P3?usp=drive_link",
+  "button": {
+   "he": "להורדת דימויים נוספים",
+   "en": "More images on Drive"
+  }
  }
 }/*__END__*/;
 let BRAND = DEFAULT_CONTENT;
@@ -1457,7 +1467,7 @@ const UI = {
        videoBgLede:"רקעים ממותגים לשיחות וידאו. כל הרקעים נמצאים בתיקייה שלנו בדרייב.", vbgDl:"להורדת הרקעים מהדרייב", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
        clientsLede:"הגיידליינים הדיגיטליים שבנינו ללקוחות שלנו. לחיצה על כרטיס פותחת את הגיידליין.", clWip:"בעבודה · עדיין לא סופי", clWipPill:"טיוטה",clOpen:"לגיידליין", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"חיפוש אייקון — בעברית או באנגלית", icColor:"צבע", icCount:n=>`${n} אייקונים`, icNone:"לא נמצאו אייקונים. נסו מילה אחרת באנגלית.", icMore:"Load more", icMoreOf:(a,b)=>`מוצגים ${a} מתוך ${b}`, icLoading:"טוען את ספריית האייקונים…", icFail:"לא הצלחתי לטעון את ספריית האייקונים. נסו לרענן.", icDl:"הורדת SVG", icCopy:"העתקת קוד SVG", icCopied:"קוד ה‑SVG הועתק", icSize:"גודל", icStroke:"עובי קו", icPick:"בחרו אייקון מהרשימה", icNote:"מבוסס על ספריית Lucide (רישיון ISC).",
-       dlAllImg:"הורדת כל התמונות", zipping:n=>`מכין ZIP של ${n} תמונות…`, zipped:"ה‑ZIP ירד", zipFail:"לא הצלחתי לארוז את כל התמונות — אפשר להוריד אותן אחת־אחת", prev:"הקודמת", next:"הבאה", closeLb:"סגירה",
+       dlAllImg:"הורדת כל התמונות", moodMoreDl:"להורדת דימויים נוספים", zipping:n=>`מכין ZIP של ${n} תמונות…`, zipped:"ה‑ZIP ירד", zipFail:"לא הצלחתי לארוז את כל התמונות — אפשר להוריד אותן אחת־אחת", prev:"הקודמת", next:"הבאה", closeLb:"סגירה",
        actionLede:"ככה השפה של OZ נראית באתר — אסטרטגיה, קריאייטיב ודיגיטל.",
        action:[["אסטרטגיה","בונים אסטרטגיית מותג, שיווק ותוכן סביב המטרות העסקיות."],["קריאייטיב","קונספטים, עיצוב וחומרים שיווקיים שנשענים על מסר ברור."],["שיווק דיגיטלי","סושיאל, תוכן, ממומן, ABM ו‑Inbound ב‑HubSpot."]],
        versionsLede:"כל גרסה ב‑SVG וב‑PNG בשתי רזולוציות. אפשר להחליף רקע כדי לבדוק קריאות, ולהציג את שטח הנשימה.",
@@ -1481,7 +1491,7 @@ const UI = {
        videoBgLede:"Branded backgrounds for Zoom, Teams and Meet. All backgrounds are in our Drive folder.", vbgDl:"Download from Drive", vbgMeta:"1920×1080 · Zoom · Teams · Google Meet",
        clientsLede:"The digital brand guidelines we built for our clients. Click a card to open the guideline.", clOpen:"Open guideline", clWip:"Work in progress", clWipPill:"Not final", clGit:"GitHub", clVercel:"Vercel",
        icSearch:"Search icons", icColor:"Colour", icCount:n=>`${n} icons`, icNone:"No icons found. Try another word.", icMore:"Load more", icMoreOf:(a,b)=>`Showing ${a} of ${b}`, icLoading:"Loading the icon library…", icFail:"Couldn’t load the icon library. Try refreshing.", icDl:"Download SVG", icCopy:"Copy SVG code", icCopied:"SVG code copied", icSize:"Size", icStroke:"Stroke", icPick:"Pick an icon from the list", icNote:"Based on the Lucide library (ISC licence).",
-       dlAllImg:"Download all images", zipping:n=>`Packing ${n} images…`, zipped:"ZIP downloaded", zipFail:"Couldn’t pack the images — download them one by one", prev:"Previous", next:"Next", closeLb:"Close",
+       dlAllImg:"Download all images", moodMoreDl:"More images on Drive", zipping:n=>`Packing ${n} images…`, zipped:"ZIP downloaded", zipFail:"Couldn’t pack the images — download them one by one", prev:"Previous", next:"Next", closeLb:"Close",
        actionLede:"How the OZ language looks on our website — strategy, creative and digital.",
        action:[["Strategy","Brand, marketing and content strategy built around business goals."],["Creative","Concepts, visual design and marketing materials built on a clear message."],["Digital marketing","Social, content, paid, ABM and inbound HubSpot marketing."]],
        versionsLede:"Every version as SVG and PNG in two sizes. Switch the background to check legibility and show the clear space.",
@@ -1864,6 +1874,7 @@ function bodyMood(){
       <figcaption><span class="tx"><b>${esc(t(x.title))}</b><small>${esc(moodMeta(x))}</small></span>
         <a href="${esc(asset(x.file))}" download aria-label="${u.download} ${esc(t(x.title))}">${DL}</a></figcaption>
     </figure>`).join("")}</div>
+    ${BRAND.moodMore?.url ? `<div class="mood-more"><a class="btn" href="${esc(BRAND.moodMore.url)}" target="_blank" rel="noopener">${DL}<span>${esc(t(BRAND.moodMore.button) || u.moodMoreDl)}</span></a></div>` : ""}
     <dialog class="lightbox" id="lb"><img id="lb-img" alt="">
       <div class="bar"><b id="lb-t"></b><small id="lb-m"></small><span class="sp"></span>
         <button class="nav-b" id="lb-prev" aria-label="${u.prev}">${RTL.has(LANG) ? "→" : "←"}</button>

@@ -203,6 +203,12 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
         <div><label>שורת הסבר (עברית)</label><textarea data-bind="copy.sections.mood.lede.he"></textarea></div>
         <div><label>שורת הסבר (אנגלית)</label><textarea dir="ltr" data-bind="copy.sections.mood.lede.en"></textarea></div>
       </div>
+      <label>כפתור "דימויים נוספים" מתחת לתמונות — קישור לתיקייה בדרייב (ריק = בלי כפתור)</label>
+      <input type="text" dir="ltr" data-bind="moodMore.url" placeholder="https://drive.google.com/drive/folders/…">
+      <div class="row2">
+        <div><label>טקסט הכפתור (עברית)</label><input type="text" data-bind="moodMore.button.he"></div>
+        <div><label>טקסט הכפתור (אנגלית)</label><input type="text" dir="ltr" data-bind="moodMore.button.en"></div>
+      </div>
     </div>
     <div class="card">
       <div id="mood-list"></div>
