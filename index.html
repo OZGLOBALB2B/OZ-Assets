@@ -1558,7 +1558,7 @@ const STRUCTURE = [
     {id:"icons", has:() => true, title:() => sec("icons") || U().nav.icons, lede:() => t(BRAND.copy?.sections?.icons?.lede), body:bodyIcons},
     {id:"video-bg", has:() => !!(BRAND.videoBg?.image || BRAND.videoBg?.url), title:() => sec("videoBg"), lede:() => "", inCard:true, body:bodyVideoBg},
     {id:"mood", has:() => (BRAND.mood||[]).length, title:() => sec("mood") || U().nav.mood, lede:() => t(BRAND.copy?.sections?.mood?.lede), body:bodyMood},
-    {id:"in-action", has:() => actionItems().length, title:() => sec("inAction") || U().nav.action, lede:() => t(BRAND.copy?.sections?.inAction?.lede) || U().actionLede, body:bodyAction},
+    /* "in-action" section removed (Dec 2026) — bodyAction kept below if it is ever needed again */
     {id:"imagery", has:() => (BRAND.imagery||[]).length, title:() => sec("imagery"), lede:() => t(BRAND.copy?.sections?.imagery?.lede), body:bodyImagery}
   ]},
   {g:"clients", items:[
