@@ -518,6 +518,10 @@
         {
           "label": "Drive",
           "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+        },
+        {
+          "label": "Playbook",
+          "url": "https://oz2ndbrain.vercel.app/playbook.html"
         }
       ],
       "label": "OZ Brain",
