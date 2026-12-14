@@ -1054,6 +1054,13 @@
   ],
   "videoBg": {
     "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
-    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
+    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=drive_link"
+  },
+  "moodMore": {
+    "url": "https://drive.google.com/drive/folders/1__dsFq8LEO6IQ4JPUHTTjDioJDpGn1P3?usp=drive_link",
+    "button": {
+      "he": "לתמונות נוספות",
+      "en": "More Images"
+    }
   }
 }
