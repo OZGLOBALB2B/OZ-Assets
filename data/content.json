@@ -618,6 +618,29 @@
       ],
       "label": "מערכת חתימות מייל",
       "img": "assets/resources/thumbs/Luminous-Glass-Brushstroke-in-Emerald-Light-2.png"
+    },
+    {
+      "cat": {
+        "he": "כרטיסי ביקור",
+        "en": "Business Card"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "Let's Do Business",
+          "url": "https://ozglobalb2b.com/bc/create.php"
+        }
+      ],
+      "label": "מערכת כרטיסי ביקור",
+      "img": "assets/resources/thumbs/oz-mood-case.jpg"
     }
   ],
   "copy": {
