@@ -595,6 +595,29 @@
       ],
       "label": "Agentic Brand Guidelines",
       "img": "assets/resources/thumbs/Interlocking-Glass-Frames-in-Neon-Light-3.png"
+    },
+    {
+      "cat": {
+        "he": "חתימות מייל ",
+        "en": "Mail Signatures"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "תן לי חתימה",
+          "url": "https://ozglobalb2b.com/signatures/gens/ozglobal.html?version=v2"
+        }
+      ],
+      "label": "מערכת חתימות מייל",
+      "img": "assets/resources/thumbs/Luminous-Glass-Brushstroke-in-Emerald-Light-2.png"
     }
   ],
   "copy": {
