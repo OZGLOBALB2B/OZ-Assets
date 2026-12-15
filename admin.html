@@ -46,6 +46,20 @@ textarea{min-height:64px;resize:vertical}
 .lang-badge{font-size:10px;font-family:ui-monospace,monospace;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-inline-start:6px}
 .item{border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;position:relative;background:#fff}
 .item .del{position:absolute;inset-inline-end:12px;top:12px}
+.ord-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ord-list li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;cursor:grab;user-select:none}
+.ord-list li.dragging{opacity:.4}
+.ord-list li.over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ord-list .num{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.ord-list .grip{color:var(--ink3);font-size:16px;line-height:1;flex:none}
+.ord-list .ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.ord-list .ttl small{color:var(--ink3);margin-inline-start:6px}
+.ord-list img{width:36px;height:24px;object-fit:cover;border-radius:4px;flex:none}
+.ord-btns{display:flex;gap:4px;flex:none}
+.ord-btns button{border:1px solid var(--line);background:var(--surface);border-radius:6px;width:28px;height:26px;cursor:pointer;font:inherit;font-size:13px;color:var(--ink2)}
+.ord-btns button:hover:not(:disabled){border-color:var(--accent);color:var(--ink)}
+.ord-btns button:disabled{opacity:.35;cursor:default}
+.item .pos{display:inline-block;font-size:12px;font-weight:700;color:var(--ink3);margin-bottom:6px}
 .swatchmini{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line);vertical-align:middle;margin-inline-end:6px}
 .filebox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;padding:11px;border:1px dashed var(--line);border-radius:9px;background:var(--surface)}
 .filebox .cur{font-size:12.5px;color:var(--ink2);font-family:ui-monospace,monospace;direction:ltr}
@@ -82,7 +96,7 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
     <button data-tab="setup" class="on">חיבור GitHub</button>
     <button data-tab="general">כללי</button>
     <button data-tab="colors">צבעים</button>
-    <button data-tab="resources">חומרים להורדה</button>
+    <button data-tab="resources">ארגז הכלים</button>
     <button data-tab="mood">תמונות אווירה</button>
     <button data-tab="clients">גיידליינים ללקוחות</button>
     <button data-tab="voice">טון דיבור</button>
@@ -258,7 +272,20 @@ code{background:var(--surface);border:1px solid var(--line);border-radius:5px;pa
   <!-- RESOURCES -->
   <section class="panel" data-panel="resources">
     <div class="card">
-      <h3>חומרים להורדה</h3>
+      <h3>שם הסעיף</h3>
+      <p class="hint">השם שמופיע בתפריט הצד ובכותרת הסעיף באתר. השארה ריקה = "ארגז הכלים" / "The toolkit".</p>
+      <div class="row2">
+        <div><label>שם (עברית)</label><input type="text" data-bind="copy.sections.toolbox.title.he" placeholder="ארגז הכלים"></div>
+        <div><label>שם (אנגלית)</label><input type="text" dir="ltr" data-bind="copy.sections.toolbox.title.en" placeholder="The toolkit"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>סדר הכרטיסיות באתר</h3>
+      <p class="hint">גוררים שורה למעלה/למטה, או משתמשים בחצים. מספר 1 מופיע ראשון באתר. השינוי נשמר בלחיצה על "שמירה".</p>
+      <ul class="ord-list" id="res-order"></ul>
+    </div>
+    <div class="card">
+      <h3>החומרים</h3>
       <p class="hint">תבניות (פאוורפוינט, וורד), מסמכי PDF, פונטים וכל קובץ אחר. אפשר להחליף קובץ קיים או להעלות חדש — הקובץ נשמר במאגר ומתעדכן באתר אוטומטית.</p>
       <div id="res-list"></div>
       <button class="addbtn" id="add-res">+ הוספת חומר חדש</button>
@@ -326,6 +353,7 @@ function status(msg,kind){ const s=$("#status"); s.textContent=msg; s.className=
 function logln(x){ const l=$("#log"); l.classList.add("show"); l.textContent+=x+"\n"; l.scrollTop=l.scrollHeight; }
 function utf8ToB64(str){ return btoa(unescape(encodeURIComponent(str))); }
 function bufToB64(buf){ let bin=""; const b=new Uint8Array(buf); for(let i=0;i<b.length;i++) bin+=String.fromCharCode(b[i]); return btoa(bin); }
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const slugify = s => (s||"file").toString().trim().replace(/[^\w.\-]+/g,"-").replace(/^-+|-+$/g,"");
 
 /* pending binary uploads: path -> {b64, label} */
@@ -441,7 +469,7 @@ function resRow(r,i){
     <label>קובץ</label>
     <div class="filebox">
       ${cur}
-      <span class="new" data-newlabel="${i}"></span>
+      <span class="new" data-newlabel="${i}">${r._newLabel||""}</span>
       <label class="btn sm ghost" style="margin:0;cursor:pointer">בחירת קובץ<input type="file" data-rfile="${i}" hidden></label>
     </div>`;
   const links=(r.links||[]);
@@ -459,7 +487,7 @@ function resRow(r,i){
     <label>תמונה לכרטיסיה <span style="color:var(--ink3);font-weight:400">(לא חובה — בלי תמונה מוצג שם הכרטיסיה)</span></label>
     <div class="filebox" style="flex-wrap:wrap">
       ${img?`<img src="${img.startsWith("http")||img.startsWith("data:")?img:img}" data-imgprev="${i}" style="height:56px;border-radius:8px;object-fit:cover;max-width:120px">`:`<span class="cur" data-imgprev="${i}">אין תמונה</span>`}
-      <span class="new" data-imglabel="${i}"></span>
+      <span class="new" data-imglabel="${i}">${r._imgLabel||""}</span>
       ${isLink?`<button class="btn sm" data-rauto="${i}">🪄 משיכה אוטומטית מהלינק</button>`:""}
       <label class="btn sm ghost" style="margin:0;cursor:pointer">העלאת תמונה<input type="file" accept="image/*" data-rimg="${i}" hidden></label>
       ${img?`<button class="btn sm danger" data-rimgdel="${i}">הסרה</button>`:""}
@@ -467,6 +495,7 @@ function resRow(r,i){
   return `
   <div class="item">
     <button class="btn sm danger del" data-rdel="${i}">מחיקה</button>
+    <span class="pos">כרטיסיה #${i+1}</span>
     <label>סוג החומר</label>
     <select data-rkind="${i}">
       <option value="file" ${!isLink?"selected":""}>קובץ להורדה</option>
@@ -512,17 +541,51 @@ async function autoImage(i){
       pending.set(path,{b64:bufToB64(await blob.arrayBuffer()),label:path.split("/").pop()});
       r.img=path; r._imgPreview=URL.createObjectURL(blob);
     }catch(e){ r.img=src; }
-    renderResources(); $(`[data-imglabel="${i}"]`).textContent="✓ נמשכה תמונה — תישמר בשמירה";
+    r._imgLabel="✓ נמשכה תמונה — תישמר בשמירה"; renderResources();
   }catch(e){ lab.textContent="לא נמצאה תמונה (דף פרטי / דורש התחברות?) — אפשר להעלות ידנית"; }
+}
+/* ---------- toolbox card order ---------- */
+function resName(r){
+  const tt=(r.title&&(r.title.he||r.title.en))||"", lb=(r.label||r.ext||"").trim();
+  return {main:tt||lb||"(ללא שם)", sub:tt&&lb?lb:""};
+}
+function moveRes(from,to){
+  const a=DATA.resources; if(to<0||to>=a.length||from===to) return;
+  a.splice(to,0,a.splice(from,1)[0]); renderResources();
+}
+function renderResOrder(){
+  const ul=$("#res-order"); if(!ul) return;
+  const a=DATA.resources||[];
+  if(!a.length){ ul.innerHTML=`<li style="cursor:default;color:var(--ink3)">אין עדיין חומרים</li>`; return; }
+  ul.innerHTML=a.map((r,i)=>{ const n=resName(r), img=r._imgPreview||resImgSrc(r);
+    return `<li draggable="true" data-oi="${i}">
+      <span class="grip" aria-hidden="true">⠿</span><span class="num">${i+1}</span>
+      ${img?`<img src="${img}" alt="" onerror="this.remove()">`:""}
+      <span class="ttl"><bdi>${esc(n.main)}</bdi>${n.sub?`<small><bdi>${esc(n.sub)}</bdi></small>`:""}</span>
+      <span class="ord-btns">
+        <button type="button" title="למעלה" data-oup="${i}" ${i===0?"disabled":""}>▲</button>
+        <button type="button" title="למטה" data-odn="${i}" ${i===a.length-1?"disabled":""}>▼</button>
+      </span></li>`; }).join("");
+  ul.querySelectorAll("[data-oup]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.oup; moveRes(i,i-1); });
+  ul.querySelectorAll("[data-odn]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.odn; moveRes(i,i+1); });
+  let dragFrom=null;
+  ul.querySelectorAll("li[data-oi]").forEach(li=>{
+    li.ondragstart=e=>{ dragFrom=+li.dataset.oi; li.classList.add("dragging"); e.dataTransfer.effectAllowed="move"; e.dataTransfer.setData("text/plain",String(dragFrom)); };
+    li.ondragend=()=>{ li.classList.remove("dragging"); ul.querySelectorAll(".over").forEach(x=>x.classList.remove("over")); };
+    li.ondragover=e=>{ e.preventDefault(); e.dataTransfer.dropEffect="move"; ul.querySelectorAll(".over").forEach(x=>x!==li&&x.classList.remove("over")); li.classList.add("over"); };
+    li.ondragleave=()=>li.classList.remove("over");
+    li.ondrop=e=>{ e.preventDefault(); const to=+li.dataset.oi; if(dragFrom!=null) moveRes(dragFrom,to); dragFrom=null; };
+  });
 }
 function renderResources(){
   migrateRes();
+  renderResOrder();
   const box=$("#res-list"); box.innerHTML=(DATA.resources||[]).map((r,i)=>resRow(r,i)).join("");
   (DATA.resources||[]).forEach((r,i)=>{ const p=box.querySelector(`img[data-imgprev="${i}"]`); if(p && r._imgPreview) p.src=r._imgPreview; });
   box.querySelectorAll("[data-r]").forEach(el=>{
     const [i,...rest]=el.dataset.r.split("."); const path=rest.join(".");
     el.value=get(DATA.resources[i],path)??"";
-    el.oninput=()=>set(DATA.resources[i],path,el.value);
+    el.oninput=()=>{ set(DATA.resources[i],path,el.value); if(/^(title\.|label$)/.test(path)) renderResOrder(); };
   });
   box.querySelectorAll("[data-rkind]").forEach(sel=>sel.onchange=()=>{
     const i=+sel.dataset.rkind, r=DATA.resources[i];
@@ -540,7 +603,7 @@ function renderResources(){
     const path=`${rp}/thumbs/${slugify(f.name)}`;
     pending.set(path,{b64:bufToB64(await f.arrayBuffer()),label:f.name});
     DATA.resources[i].img=path; DATA.resources[i]._imgPreview=URL.createObjectURL(f);
-    renderResources(); $(`[data-imglabel="${i}"]`).textContent="✓ תמונה חדשה — תעלה בשמירה";
+    DATA.resources[i]._imgLabel="✓ תמונה חדשה — תעלה בשמירה"; renderResources();
   });
   box.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=()=>{ DATA.resources.splice(+b.dataset.rdel,1); renderResources(); });
   box.querySelectorAll("[data-rfile]").forEach(inp=>inp.onchange=async e=>{
@@ -553,7 +616,8 @@ function renderResources(){
     DATA.resources[i].file=path;
     DATA.resources[i].ext=(f.name.split(".").pop()||"").toUpperCase();
     DATA.resources[i].bytes=f.size;
-    box.querySelector(`[data-newlabel="${i}"]`).textContent=`✓ קובץ חדש: ${f.name} (${(f.size/1024|0)}KB) — יעלה בשמירה`;
+    DATA.resources[i]._newLabel=`✓ קובץ חדש: ${f.name} (${(f.size/1024|0)}KB) — יעלה בשמירה`;
+    box.querySelector(`[data-newlabel="${i}"]`).textContent=DATA.resources[i]._newLabel;
   });
 }
 
@@ -796,6 +860,8 @@ async function saveAll(){
     await ghPut("data/content.json",utf8ToB64(JSON.stringify(DATA,(k,v)=>k[0]==="_"?undefined:v,2)),"Update brand content via admin panel");
     pending.clear();
     $$("[data-newlabel]").forEach(s=>s.textContent="");
+    (DATA.resources||[]).forEach(r=>{ delete r._newLabel; delete r._imgLabel; });
+    $$("[data-imglabel]").forEach(s=>s.textContent="");
     status("נשמר בהצלחה ✓ — האתר יתעדכן בתוך דקה","ok");
     logln("✓ הסתיים. GitHub Pages ייבנה מחדש אוטומטית.");
   }catch(e){
