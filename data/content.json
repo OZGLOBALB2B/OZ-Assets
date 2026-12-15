@@ -395,6 +395,106 @@
   "imagery": [],
   "resources": [
     {
+      "cat": {
+        "he": "Ai",
+        "en": "Ai"
+      },
+      "title": {
+        "he": "המוח השני של עוז",
+        "en": "OZ 2nd Brain"
+      },
+      "desc": {
+        "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
+        "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
+      },
+      "ext": "Notion Brain",
+      "links": [
+        {
+          "label": "Notion",
+          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+        },
+        {
+          "label": "Drive",
+          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+        },
+        {
+          "label": "Playbook",
+          "url": "https://oz2ndbrain.vercel.app/playbook.html"
+        }
+      ],
+      "label": "OZ Brain",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_15_06-PM.png"
+    },
+    {
+      "cat": {
+        "he": "חתימות מייל ",
+        "en": "Mail Signatures"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "תן לי חתימה",
+          "url": "https://ozglobalb2b.com/signatures/gens/ozglobal.html?version=v2"
+        }
+      ],
+      "label": "מערכת חתימות מייל",
+      "img": "assets/resources/thumbs/Luminous-Glass-Brushstroke-in-Emerald-Light-2.png"
+    },
+    {
+      "cat": {
+        "he": "כרטיסי ביקור",
+        "en": "Business Card"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "Let's Do Business",
+          "url": "https://ozglobalb2b.com/bc/create.php"
+        }
+      ],
+      "label": "מערכת כרטיסי ביקור",
+      "img": "assets/resources/thumbs/oz-mood-case.jpg"
+    },
+    {
+      "cat": {
+        "he": "גאנט פרוייקטים ",
+        "en": "Projetcs Gantt"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "לגאנט",
+          "url": "https://gantt.ozglobalb2b.com/"
+        }
+      ],
+      "label": "OZ Gantt",
+      "img": "assets/resources/thumbs/Neon-Hebrew-Gantt-Dashboard.png"
+    },
+    {
       "id": "fonts",
       "cat": {
         "he": "פונטים",
@@ -498,37 +598,6 @@
     },
     {
       "cat": {
-        "he": "Ai",
-        "en": "Ai"
-      },
-      "title": {
-        "he": "המוח השני של עוז",
-        "en": "OZ 2nd Brain"
-      },
-      "desc": {
-        "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
-        "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
-      },
-      "ext": "Notion Brain",
-      "links": [
-        {
-          "label": "Notion",
-          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
-        },
-        {
-          "label": "Drive",
-          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
-        },
-        {
-          "label": "Playbook",
-          "url": "https://oz2ndbrain.vercel.app/playbook.html"
-        }
-      ],
-      "label": "OZ Brain",
-      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_15_06-PM.png"
-    },
-    {
-      "cat": {
         "he": "השראה",
         "en": "Inspiration"
       },
@@ -552,29 +621,6 @@
     },
     {
       "cat": {
-        "he": "גאנט פרוייקטים ",
-        "en": "Projetcs Gantt"
-      },
-      "title": {
-        "he": "",
-        "en": ""
-      },
-      "desc": {
-        "he": "",
-        "en": ""
-      },
-      "ext": "",
-      "links": [
-        {
-          "label": "לגאנט",
-          "url": "https://gantt.ozglobalb2b.com/"
-        }
-      ],
-      "label": "OZ Gantt",
-      "img": "assets/resources/thumbs/Neon-Hebrew-Gantt-Dashboard.png"
-    },
-    {
-      "cat": {
         "he": "Ai",
         "en": "Ai"
       },
@@ -595,52 +641,6 @@
       ],
       "label": "Agentic Brand Guidelines",
       "img": "assets/resources/thumbs/Interlocking-Glass-Frames-in-Neon-Light-3.png"
-    },
-    {
-      "cat": {
-        "he": "חתימות מייל ",
-        "en": "Mail Signatures"
-      },
-      "title": {
-        "he": "",
-        "en": ""
-      },
-      "desc": {
-        "he": "",
-        "en": ""
-      },
-      "ext": "",
-      "links": [
-        {
-          "label": "תן לי חתימה",
-          "url": "https://ozglobalb2b.com/signatures/gens/ozglobal.html?version=v2"
-        }
-      ],
-      "label": "מערכת חתימות מייל",
-      "img": "assets/resources/thumbs/Luminous-Glass-Brushstroke-in-Emerald-Light-2.png"
-    },
-    {
-      "cat": {
-        "he": "כרטיסי ביקור",
-        "en": "Business Card"
-      },
-      "title": {
-        "he": "",
-        "en": ""
-      },
-      "desc": {
-        "he": "",
-        "en": ""
-      },
-      "ext": "",
-      "links": [
-        {
-          "label": "Let's Do Business",
-          "url": "https://ozglobalb2b.com/bc/create.php"
-        }
-      ],
-      "label": "מערכת כרטיסי ביקור",
-      "img": "assets/resources/thumbs/oz-mood-case.jpg"
     }
   ],
   "copy": {
