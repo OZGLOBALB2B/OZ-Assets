@@ -395,6 +395,106 @@
   "imagery": [],
   "resources": [
     {
+      "cat": {
+        "he": "Ai",
+        "en": "Ai"
+      },
+      "title": {
+        "he": "המוח השני של עוז",
+        "en": "OZ 2nd Brain"
+      },
+      "desc": {
+        "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
+        "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
+      },
+      "ext": "Notion Brain",
+      "links": [
+        {
+          "label": "Notion",
+          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
+        },
+        {
+          "label": "Drive",
+          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
+        },
+        {
+          "label": "Playbook",
+          "url": "https://oz2ndbrain.vercel.app/playbook.html"
+        }
+      ],
+      "label": "OZ Brain",
+      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_15_06-PM.png"
+    },
+    {
+      "cat": {
+        "he": "חתימות מייל ",
+        "en": "Mail Signatures"
+      },
+      "title": {
+        "he": "מערכת לחתימות מייל של עוז",
+        "en": "Oz's email signature system"
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "תן לי חתימה",
+          "url": "https://ozglobalb2b.com/signatures/gens/oz-gen-v2.html"
+        }
+      ],
+      "label": "מערכת חתימות מייל",
+      "img": "assets/resources/thumbs/Luminous-glass-email-signature.png"
+    },
+    {
+      "cat": {
+        "he": "כרטיסי ביקור",
+        "en": "Business Card"
+      },
+      "title": {
+        "he": "מערכת ליצירת כרטיסי ביקור דיגטלים",
+        "en": "System for creating digital business cards"
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "Let's Do Business",
+          "url": "https://ozglobalb2b.com/bc/create.php"
+        }
+      ],
+      "label": "מערכת כרטיסי ביקור",
+      "img": "assets/resources/thumbs/Luminous-Glass-Business-Card.png"
+    },
+    {
+      "cat": {
+        "he": "גאנט פרוייקטים ",
+        "en": "Projetcs Gantt"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "לגאנט",
+          "url": "https://gantt.ozglobalb2b.com/"
+        }
+      ],
+      "label": "OZ Gantt",
+      "img": "assets/resources/thumbs/Neon-Hebrew-Gantt-Dashboard.png"
+    },
+    {
       "id": "fonts",
       "cat": {
         "he": "פונטים",
@@ -498,37 +598,6 @@
     },
     {
       "cat": {
-        "he": "Ai",
-        "en": "Ai"
-      },
-      "title": {
-        "he": "המוח השני של עוז",
-        "en": "OZ 2nd Brain"
-      },
-      "desc": {
-        "he": "המוח השני של עוז - מאגר כל הידע והתובנות שלנו על הלקוחות",
-        "en": "Oz’s Second Brain — All our client knowledge and insights in one place."
-      },
-      "ext": "Notion Brain",
-      "links": [
-        {
-          "label": "Notion",
-          "url": "https://app.notion.com/p/OZ-Brain-429f46b7852c81988ba0eaf97eb9ca4b"
-        },
-        {
-          "label": "Drive",
-          "url": "https://drive.google.com/drive/folders/1-JfvRPnFxZ-D4YfxS2Q4GuQCcBt8LNQJ"
-        },
-        {
-          "label": "Playbook",
-          "url": "https://oz2ndbrain.vercel.app/playbook.html"
-        }
-      ],
-      "label": "OZ Brain",
-      "img": "assets/resources/thumbs/ChatGPT-Image-Dec-3-2026-12_15_06-PM.png"
-    },
-    {
-      "cat": {
         "he": "השראה",
         "en": "Inspiration"
       },
@@ -552,12 +621,12 @@
     },
     {
       "cat": {
-        "he": "גאנט פרוייקטים ",
-        "en": "Projetcs Gantt"
+        "he": "Ai",
+        "en": "Ai"
       },
       "title": {
-        "he": "",
-        "en": ""
+        "he": "גיידלין שסוכני Ai יודעים לקרוא",
+        "en": "Guideline that AI agents know how to read"
       },
       "desc": {
         "he": "",
@@ -566,12 +635,12 @@
       "ext": "",
       "links": [
         {
-          "label": "לגאנט",
-          "url": "https://gantt.ozglobalb2b.com/"
+          "label": "Go Ai ",
+          "url": "https://agenticguidelines.vercel.app/#s1"
         }
       ],
-      "label": "OZ Gantt",
-      "img": "assets/resources/thumbs/Neon-Hebrew-Gantt-Dashboard.png"
+      "label": "Agentic Brand Guidelines",
+      "img": "assets/resources/thumbs/Interlocking-Glass-Frames-in-Neon-Light-3.png"
     }
   ],
   "copy": {
@@ -788,28 +857,112 @@
   ],
   "mood": [
     {
-      "file": "assets/mood/oz-mood-target.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-target.webp",
+      "file": "oz-mood-magic-lamp-brackets.jpg",
+      "thumb": "thumbs/oz-mood-magic-lamp-brackets.webp",
       "title": {
-        "he": "מטרה",
-        "en": "Target"
+        "he": "קריאייטיב",
+        "en": "Creative"
       },
-      "w": 2576,
-      "h": 1309,
-      "bytes": 155867,
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1146907,
       "ext": "JPG"
     },
     {
-      "file": "assets/mood/oz-mood-unicorn.png",
-      "thumb": "assets/mood/thumbs/oz-mood-unicorn.webp",
+      "file": "oz-mood-conductor.jpg",
+      "thumb": "thumbs/oz-mood-conductor.webp",
       "title": {
-        "he": "חד־קרן",
-        "en": "Unicorn"
+        "he": "מנצחת",
+        "en": "Conductor"
       },
-      "w": 2378,
-      "h": 1336,
-      "bytes": 3150531,
-      "ext": "PNG"
+      "w": 2560,
+      "h": 1440,
+      "bytes": 430664,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-strong-arm.jpg",
+      "thumb": "thumbs/oz-mood-strong-arm.webp",
+      "title": {
+        "he": "כוח",
+        "en": "Strength"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1543125,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-corkscrew.jpg",
+      "thumb": "thumbs/oz-mood-corkscrew.webp",
+      "title": {
+        "he": "חולץ פקקים",
+        "en": "Corkscrew"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1364847,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-unicorn-strategy.jpg",
+      "thumb": "thumbs/oz-mood-unicorn-strategy.webp",
+      "title": {
+        "he": "אסטרטגיה",
+        "en": "Strategy"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1257973,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-lollipop.jpg",
+      "thumb": "thumbs/oz-mood-lollipop.webp",
+      "title": {
+        "he": "מכירות",
+        "en": "Sales"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1275084,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-balance.jpg",
+      "thumb": "thumbs/oz-mood-balance.webp",
+      "title": {
+        "he": "איזון",
+        "en": "Balance"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1431561,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-controller.jpg",
+      "thumb": "thumbs/oz-mood-controller.webp",
+      "title": {
+        "he": "ניהול לקוחות",
+        "en": "Customer management"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 951137,
+      "ext": "JPG"
+    },
+    {
+      "file": "oz-mood-digital-claw.jpg",
+      "thumb": "thumbs/oz-mood-digital-claw.webp",
+      "title": {
+        "he": "דיגיטל",
+        "en": "Digital"
+      },
+      "w": 2560,
+      "h": 1440,
+      "bytes": 1460294,
+      "ext": "JPG"
     },
     {
       "file": "assets/mood/oz-mood-case.jpg",
@@ -836,30 +989,6 @@
       "ext": "JPG"
     },
     {
-      "file": "assets/mood/oz-mood-magic-lamp.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-magic-lamp.webp",
-      "title": {
-        "he": "מנורת קסמים",
-        "en": "Magic lamp"
-      },
-      "w": 2576,
-      "h": 1461,
-      "bytes": 342505,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-devices.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-devices.webp",
-      "title": {
-        "he": "מכשירים דיגיטליים",
-        "en": "Digital devices"
-      },
-      "w": 1456,
-      "h": 816,
-      "bytes": 649287,
-      "ext": "JPG"
-    },
-    {
       "file": "assets/mood/oz-mood-three-screens.png",
       "thumb": "assets/mood/thumbs/oz-mood-three-screens.webp",
       "title": {
@@ -870,18 +999,6 @@
       "h": 816,
       "bytes": 1437788,
       "ext": "PNG"
-    },
-    {
-      "file": "assets/mood/oz-mood-people-screens.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-people-screens.webp",
-      "title": {
-        "he": "אנשים ומסכים",
-        "en": "People & screens"
-      },
-      "w": 1456,
-      "h": 816,
-      "bytes": 476067,
-      "ext": "JPG"
     },
     {
       "file": "assets/mood/oz-mood-exhibition.png",
@@ -1054,13 +1171,13 @@
   ],
   "videoBg": {
     "image": "assets/video-bg/oz-video-bg-popsicle.jpg",
-    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=sharing"
+    "url": "https://drive.google.com/drive/folders/1HwO_hU0_DOq_eixgXepbn7YbTJ-EHP_z?usp=drive_link"
   },
   "moodMore": {
     "url": "https://drive.google.com/drive/folders/1__dsFq8LEO6IQ4JPUHTTjDioJDpGn1P3?usp=drive_link",
     "button": {
-      "he": "להורדת דימויים נוספים",
-      "en": "More images on Drive"
+      "he": "לתמונות נוספות",
+      "en": "More Images"
     }
   }
 }
