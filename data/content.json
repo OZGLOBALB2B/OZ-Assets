@@ -857,112 +857,28 @@
   ],
   "mood": [
     {
-      "file": "assets/mood/oz-mood-magic-lamp-brackets.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-magic-lamp-brackets.webp",
+      "file": "assets/mood/oz-mood-target.jpg",
+      "thumb": "assets/mood/thumbs/oz-mood-target.webp",
       "title": {
-        "he": "קריאייטיב",
-        "en": "Creative"
+        "he": "מטרה",
+        "en": "Target"
       },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1146907,
+      "w": 2576,
+      "h": 1309,
+      "bytes": 155867,
       "ext": "JPG"
     },
     {
-      "file": "assets/mood/oz-mood-conductor.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-conductor.webp",
+      "file": "assets/mood/oz-mood-unicorn.png",
+      "thumb": "assets/mood/thumbs/oz-mood-unicorn.webp",
       "title": {
-        "he": "מנצחת",
-        "en": "Conductor"
+        "he": "חד־קרן",
+        "en": "Unicorn"
       },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 430664,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-strong-arm.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-strong-arm.webp",
-      "title": {
-        "he": "כוח",
-        "en": "Strength"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1543125,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-corkscrew.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-corkscrew.webp",
-      "title": {
-        "he": "חולץ פקקים",
-        "en": "Corkscrew"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1364847,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-unicorn-strategy.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-unicorn-strategy.webp",
-      "title": {
-        "he": "אסטרטגיה",
-        "en": "Strategy"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1257973,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-lollipop.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-lollipop.webp",
-      "title": {
-        "he": "מכירות",
-        "en": "Sales"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1275084,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-balance.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-balance.webp",
-      "title": {
-        "he": "איזון",
-        "en": "Balance"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1431561,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-controller.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-controller.webp",
-      "title": {
-        "he": "ניהול לקוחות",
-        "en": "Customer management"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 951137,
-      "ext": "JPG"
-    },
-    {
-      "file": "assets/mood/oz-mood-digital-claw.jpg",
-      "thumb": "assets/mood/thumbs/oz-mood-digital-claw.webp",
-      "title": {
-        "he": "דיגיטל",
-        "en": "Digital"
-      },
-      "w": 2560,
-      "h": 1440,
-      "bytes": 1460294,
-      "ext": "JPG"
+      "w": 2378,
+      "h": 1336,
+      "bytes": 3150531,
+      "ext": "PNG"
     },
     {
       "file": "assets/mood/oz-mood-case.jpg",
@@ -989,6 +905,30 @@
       "ext": "JPG"
     },
     {
+      "file": "assets/mood/oz-mood-magic-lamp.jpg",
+      "thumb": "assets/mood/thumbs/oz-mood-magic-lamp.webp",
+      "title": {
+        "he": "מנורת קסמים",
+        "en": "Magic lamp"
+      },
+      "w": 2576,
+      "h": 1461,
+      "bytes": 342505,
+      "ext": "JPG"
+    },
+    {
+      "file": "assets/mood/oz-mood-devices.jpg",
+      "thumb": "assets/mood/thumbs/oz-mood-devices.webp",
+      "title": {
+        "he": "מכשירים דיגיטליים",
+        "en": "Digital devices"
+      },
+      "w": 1456,
+      "h": 816,
+      "bytes": 649287,
+      "ext": "JPG"
+    },
+    {
       "file": "assets/mood/oz-mood-three-screens.png",
       "thumb": "assets/mood/thumbs/oz-mood-three-screens.webp",
       "title": {
@@ -999,6 +939,18 @@
       "h": 816,
       "bytes": 1437788,
       "ext": "PNG"
+    },
+    {
+      "file": "assets/mood/oz-mood-people-screens.jpg",
+      "thumb": "assets/mood/thumbs/oz-mood-people-screens.webp",
+      "title": {
+        "he": "אנשים ומסכים",
+        "en": "People & screens"
+      },
+      "w": 1456,
+      "h": 816,
+      "bytes": 476067,
+      "ext": "JPG"
     },
     {
       "file": "assets/mood/oz-mood-exhibition.png",
