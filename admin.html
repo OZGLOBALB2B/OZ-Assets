@@ -450,7 +450,6 @@ function renderColors(){
       </div>`;
     box.appendChild(d);
   });
-  box.querySelectorAll("[data-cwip]").forEach(el=>el.onchange=()=>{ const c=DATA.clients[+el.dataset.cwip]; if(el.checked) c.wip=true; else delete c.wip; });
   box.querySelectorAll("[data-c]").forEach(el=>{
     const [i,...rest]=el.dataset.c.split("."); const path=rest.join(".");
     el.value=get(DATA.colors[i],path)??"";
@@ -767,6 +766,7 @@ function renderClients(){
     el.value=get(DATA.clients[i],path)??"";
     el.oninput=()=>set(DATA.clients[i],path,el.value.trim());
   });
+  box.querySelectorAll("[data-cwip]").forEach(el=>el.onchange=()=>{ const c=DATA.clients[+el.dataset.cwip]; if(el.checked) c.wip=true; else delete c.wip; });
   const mv=(i,d)=>{ const a=DATA.clients; [a[i],a[i+d]]=[a[i+d],a[i]]; renderClients(); };
   box.querySelectorAll("[data-cup]").forEach(b=>b.onclick=()=>mv(+b.dataset.cup,-1));
   box.querySelectorAll("[data-cdown]").forEach(b=>b.onclick=()=>mv(+b.dataset.cdown,1));
