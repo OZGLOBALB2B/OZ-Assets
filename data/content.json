@@ -1176,6 +1176,16 @@
       "url": "https://ambar-brand-assets.vercel.app/",
       "vercel": "https://vercel.com/oz-global-b2-b/ambar-brand-assets",
       "git": "https://github.com/OZGLOBALB2B/Ambar-Brand-Assets"
+    },
+    {
+      "name": {
+        "he": "אלכם",
+        "en": "Elcam"
+      },
+      "logo": "assets/clients/2026_Elcam-Main-Logo-Tagline-RGB.png",
+      "url": "https://elcam-brand-assets.vercel.app/",
+      "vercel": "https://vercel.com/oz-global-b2-b/ambar-brand-assets",
+      "git": "https://github.com/OZGLOBALB2B/Elcam-Brand-assets"
     }
   ],
   "videoBg": {
