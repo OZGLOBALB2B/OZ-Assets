@@ -1166,6 +1166,16 @@
       "url": "http://dolav-brand-guideline.vercel.app/",
       "vercel": "https://vercel.com/oz-global-b2-b/dolav-brand-guideline",
       "git": "https://github.com/OZGLOBALB2B/dolav-brand-guideline"
+    },
+    {
+      "name": {
+        "he": "אמבר",
+        "en": "Ambar"
+      },
+      "logo": "assets/clients/Ambar_Hebrew_Logo_RGB-01.png",
+      "url": "https://ambar-brand-assets.vercel.app/",
+      "vercel": "https://vercel.com/oz-global-b2-b/ambar-brand-assets",
+      "git": "https://github.com/OZGLOBALB2B/Ambar-Brand-Assets"
     }
   ],
   "videoBg": {
