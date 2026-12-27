@@ -641,6 +641,28 @@
       ],
       "label": "Agentic Brand Guidelines",
       "img": "assets/resources/thumbs/Interlocking-Glass-Frames-in-Neon-Light-3.png"
+    },
+    {
+      "cat": {
+        "he": "מדריך צילום תערוכה",
+        "en": "Exhibition Photography Guide"
+      },
+      "title": {
+        "he": "",
+        "en": ""
+      },
+      "desc": {
+        "he": "",
+        "en": ""
+      },
+      "ext": "",
+      "links": [
+        {
+          "label": "לטופס",
+          "url": "https://oz-exhibition-forms.vercel.app/admin"
+        }
+      ],
+      "label": "ניהול טפסי תערוכה"
     }
   ],
   "copy": {
