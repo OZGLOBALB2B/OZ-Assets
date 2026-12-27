@@ -662,7 +662,8 @@
           "url": "https://oz-exhibition-forms.vercel.app/admin"
         }
       ],
-      "label": "ניהול טפסי תערוכה"
+      "label": "ניהול טפסי תערוכה",
+      "img": "assets/resources/thumbs/oz-mood-exhibition.png"
     }
   ],
   "copy": {
